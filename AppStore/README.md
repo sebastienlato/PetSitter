@@ -16,7 +16,7 @@
 | Memory-safe image cache | `PhotoStore` |
 | VoiceOver labels on the key custom controls | pet cards, Today rows, share options |
 | Unit tests (11) for data compatibility, schedule, exports and French | `PetSitterTests/PetSitterTests.swift` |
-| French localization: app, exported PDF/image/text, sample pets, permission prompts | `PetSitter/Localizable.xcstrings`, `PetSitter/InfoPlist.xcstrings` |
+| French localization: app, exported PDF/image/text, permission prompts | `PetSitter/Localizable.xcstrings`, `PetSitter/InfoPlist.xcstrings` |
 | Screenshots for iPhone 6.9" and iPad 13" | `AppStore/Screenshots/` |
 | Listing copy, keywords, review notes, privacy answers (English and French) | `AppStore/Listing.md` |
 | French screenshots | `AppStore/Screenshots/fr/` |
@@ -36,7 +36,7 @@
 
 ## Retaking screenshots
 
-Debug builds accept two launch arguments (compiled out of Release builds):
+Release builds contain no sample pets. Debug builds accept two launch arguments for screenshots (both compiled out of Release builds):
 
 - `-demo` seeds the sample pets, an owner profile, a sitting session and a few completed tasks (only when the app is empty).
 - `-tab pets|today|sessions|settings` opens that tab.

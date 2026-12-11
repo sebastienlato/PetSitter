@@ -804,16 +804,6 @@
         }
       }
     },
-    "Add sample pets": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajouter des animaux exemples"
-          }
-        }
-      }
-    },
     "Add special instructions": {
       "localizations": {
         "fr": {
@@ -1230,16 +1220,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Changer la photo"
-          }
-        }
-      }
-    },
-    "Charlie, Luna and Milo have joined the family.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Charlie, Luna et Milo font maintenant partie de la famille."
           }
         }
       }
@@ -1820,16 +1800,6 @@
         }
       }
     },
-    "Explore with sample pets": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Essayer avec des animaux exemples"
-          }
-        }
-      }
-    },
     "Export backup": {
       "localizations": {
         "fr": {
@@ -2387,6 +2357,7 @@
       }
     },
     "Luna is on ear drops until Sunday. The spare key is under the blue flower pot.": {
+      "extractionState": "stale",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -4090,6 +4061,7 @@
       }
     },
     "Weekend at the cottage": {
+      "extractionState": "stale",
       "localizations": {
         "fr": {
           "stringUnit": {

@@ -71,12 +71,6 @@ struct SettingsView: View {
                 }
 
                 Section("Data") {
-                    Button {
-                        withAnimation { store.loadSamples() }
-                        message = String(localized: "Charlie, Luna and Milo have joined the family.")
-                    } label: {
-                        FormIconLabel(title: String(localized: "Add sample pets"), symbol: "sparkles", color: Palette.warning)
-                    }
                     Button(role: .destructive) { confirmErase = true } label: {
                         Label("Erase all data", systemImage: "trash.fill")
                             .foregroundStyle(Palette.danger)

@@ -10,7 +10,7 @@ struct PetsListView: View {
         NavigationStack {
             ScrollView {
                 if store.pets.isEmpty {
-                    EmptyPetsView(addPet: addPet, loadSamples: { withAnimation(.spring) { store.loadSamples() } })
+                    EmptyPetsView(addPet: addPet)
                         .padding(.horizontal, 20)
                         .padding(.top, 10)
                         .readableWidth(560)
@@ -218,7 +218,6 @@ struct NextUpCard: View {
 
 struct EmptyPetsView: View {
     var addPet: () -> Void
-    var loadSamples: () -> Void
     @State private var float = false
 
     var body: some View {
@@ -254,19 +253,10 @@ struct EmptyPetsView: View {
                     .foregroundStyle(Palette.inkSecondary)
             }
 
-            VStack(spacing: 12) {
-                Button(action: addPet) {
-                    Label("Add your first pet", systemImage: "plus")
-                }
-                .buttonStyle(PrimaryCapsuleStyle())
-
-                Button(action: loadSamples) {
-                    Text("Explore with sample pets")
-                        .font(.rounded(.subheadline, weight: .semibold))
-                        .foregroundStyle(Palette.ember)
-                        .padding(.vertical, 8)
-                }
+            Button(action: addPet) {
+                Label("Add your first pet", systemImage: "plus")
             }
+            .buttonStyle(PrimaryCapsuleStyle())
 
             HStack(spacing: 18) {
                 promise("lock.fill", String(localized: "Private"))

@@ -307,10 +307,13 @@ final class PetStore {
         saveCompletions()
     }
 
+    #if DEBUG
+    /// Debug only: seeds the sample pets for screenshots (`-demo` launch argument).
     func loadSamples() {
         for pet in SampleData.pets() where !pets.contains(where: { $0.name == pet.name }) {
             pets.append(pet)
         }
         savePets()
     }
+    #endif
 }

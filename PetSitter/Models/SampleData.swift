@@ -1,5 +1,9 @@
 import Foundation
 
+// Debug builds only: used for App Store screenshots (`-demo`) and unit tests.
+// Release builds ship without sample pets.
+#if DEBUG
+
 enum SampleData {
     static func pets() -> [Pet] {
         let calendar = Calendar.current
@@ -125,3 +129,4 @@ enum SampleData {
         return [charlie, luna, milo]
     }
 }
+#endif

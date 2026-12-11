@@ -119,7 +119,7 @@ Already answered in the build (`ITSAppUsesNonExemptEncryption = NO`), so App Sto
 ```
 PetSitter works entirely offline and requires no account.
 
-To explore quickly: on first launch tap "Explore with sample pets" (or Settings → Add sample pets). This adds three example pets with full care information.
+To try it: tap "Add your first pet", enter a name and tap Save. Open the pet and use the Edit buttons to add a meal, a medication and a walk. They appear in its daily schedule and on the Today tab.
 
 Key flows:
 1. My Pets → tap a pet to see its care profile.
@@ -154,7 +154,7 @@ Suggested order and captions, if you later add a caption frame:
 5. **Care Passport** — "A beautiful passport your sitter will love"
 6. **Today** — "Check off care as you go"
 
-The screenshots use the built-in sample pets, which have illustrated placeholders instead of photos. Screenshots with real photos of your own dogs will convert better. To retake them, see `README.md`.
+The screenshots use example pets, which have illustrated placeholders instead of photos. They only exist in debug builds; the App Store version starts empty. Screenshots with real photos of your own dogs will convert better. To retake them, see `README.md`.
 
 ---
 

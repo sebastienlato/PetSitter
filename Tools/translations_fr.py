@@ -69,7 +69,6 @@ FR = {
     "Add pet": "Ajouter un animal",
     "Add photo": "Ajouter une photo",
     "Add photos (food, toys, harness…)": "Ajouter des photos (nourriture, jouets, harnais…)",
-    "Add sample pets": "Ajouter des animaux exemples",
     "Add special instructions": "Ajouter des instructions",
     "Add your first pet": "Ajouter votre premier animal",
     "Added as the owner contact on every pet's care passport, so you only type it once.":
@@ -115,7 +114,6 @@ FR = {
     "Cat": "Chat",
     "Cats": "Chats",
     "Change photo": "Changer la photo",
-    "Charlie, Luna and Milo have joined the family.": "Charlie, Luna et Milo font maintenant partie de la famille.",
     "Chicken": "Poulet",
     "Chicken, grapes, chocolate": "Poulet, raisins, chocolat",
     "Children": "Enfants",
@@ -177,7 +175,6 @@ FR = {
     "Everyone": "Tout le monde",
     "Everyone is happy and cared for 🎉": "Tout le monde est comblé 🎉",
     "Everything they need\nto care for your pet": "Tout ce qu’il faut\npour prendre soin de votre animal",
-    "Explore with sample pets": "Essayer avec des animaux exemples",
     "Export backup": "Exporter une sauvegarde",
     "Favorite things": "Ce qu’il préfère",
     "Favorite toys & things": "Jouets et choses préférés",
