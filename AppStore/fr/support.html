@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetSitter — Soutien</title>
+<style>
+  :root { color-scheme: light dark; --ink: #2A1C13; --muted: #7D6B5D; --bg: #FBF5EE; --card: #FFFFFF; --accent: #FF6A3D; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #F8EFE7; --muted: #B7A698; --bg: #120F0D; --card: #1E1916; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 ui-rounded, -apple-system, "SF Pro Rounded", system-ui, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+  .mark { width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, #FFA24C, #F5455C); display: grid; place-items: center; color: #fff; font-size: 28px; }
+  h1 { font-size: 32px; margin: 0; line-height: 1.15; }
+  h2 { font-size: 20px; margin: 36px 0 8px; }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border-radius: 20px; padding: 22px 24px; box-shadow: 0 6px 20px rgba(0,0,0,.05); }
+  .button { display: inline-block; margin-top: 12px; padding: 12px 22px; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 600; background: linear-gradient(135deg, #FF8A3D, #FF5A5F); }
+  details { background: var(--card); border-radius: 16px; padding: 14px 18px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  a { color: var(--accent); }
+  .lang { margin-left: auto; align-self: flex-start; font-size: 15px; font-weight: 600; text-decoration: none; padding: 6px 12px; border-radius: 999px; background: var(--card); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="mark" aria-hidden="true">🐾</div>
+    <div>
+      <h1>Soutien PetSitter</h1>
+      <div class="muted">Tout ce dont votre gardien a besoin, en un geste.</div>
+    </div>
+    <a class="lang" href="../support.html" hreflang="en" lang="en">English</a>
+  </header>
+
+  <div class="card">
+    <strong>Besoin d’aide, un bogue à signaler ou une idée?</strong>
+    <p class="muted">Ouvrez une demande de soutien sur GitHub. Il vous faut un compte GitHub gratuit, et la réponse vous sera donnée là-bas.
+      N’y inscrivez pas d’informations personnelles comme un numéro de téléphone ou une adresse : les demandes sont publiques. Vous pouvez écrire en français.</p>
+    <a class="button" href="https://github.com/sebastienlato/PetSitter/issues/new/choose">Ouvrir une demande de soutien</a>
+  </div>
+
+  <h2>Questions fréquentes</h2>
+
+  <details>
+    <summary>Mon gardien a-t-il besoin de l’app?</summary>
+    <p>Non. Il reçoit un PDF, une image ou un texte qui s’ouvre sur n’importe quel téléphone ou ordinateur.</p>
+  </details>
+
+  <details>
+    <summary>Où sont conservées mes données?</summary>
+    <p>Seulement sur votre iPhone ou votre iPad. PetSitter n’a ni compte ni serveur. Consultez la <a href="privacy-policy.html">politique de confidentialité</a>.</p>
+  </details>
+
+  <details>
+    <summary>Comment transférer mes animaux vers un nouvel iPhone?</summary>
+    <p>Sur l’ancien appareil, allez dans Réglages → Exporter une sauvegarde et enregistrez le fichier (par exemple dans Fichiers, ou envoyez-le par AirDrop). Sur le nouvel appareil, ouvrez PetSitter et choisissez Réglages → Restaurer une sauvegarde.</p>
+  </details>
+
+  <details>
+    <summary>J’ai changé l’heure d’un médicament. Mon gardien le voit-il?</summary>
+    <p>Les documents partagés sont des instantanés. Partagez le passeport de nouveau après tout changement; chaque document indique quand il a été généré.</p>
+  </details>
+
+  <details>
+    <summary>Comment supprimer mes données?</summary>
+    <p>Supprimez un animal depuis le menu de sa fiche, utilisez Réglages → Effacer toutes les données, ou supprimez l’app.</p>
+  </details>
+
+  <p class="muted" style="margin-top:36px"><a href="privacy-policy.html">Politique de confidentialité</a></p>
+</main>
+</body>
+</html>

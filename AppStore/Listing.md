@@ -166,7 +166,8 @@ In App Store Connect, add a localization (App Information → Localizable Inform
 |---|---|
 | **Name** (30 max) | `PetSitter: Passeport de soins` |
 | **Subtitle** (30 max) | `Les soins de votre animal` |
-| **Privacy Policy URL** | same as English |
+| **Privacy Policy URL** | `https://sebastienlato.github.io/PetSitter/AppStore/fr/privacy-policy.html` |
+| **Support URL** | `https://sebastienlato.github.io/PetSitter/AppStore/fr/support.html` |
 
 ### Promotional text (170 max)
 

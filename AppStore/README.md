@@ -20,7 +20,7 @@
 | Screenshots for iPhone 6.9" and iPad 13" | `AppStore/Screenshots/` |
 | Listing copy, keywords, review notes, privacy answers (English and French) | `AppStore/Listing.md` |
 | French screenshots | `AppStore/Screenshots/fr/` |
-| Privacy policy and support pages, live on GitHub Pages | `AppStore/privacy-policy.html`, `AppStore/support.html` |
+| Privacy policy and support pages in English and French, live on GitHub Pages | `AppStore/privacy-policy.html`, `AppStore/support.html`, `AppStore/fr/` |
 | Support requests through GitHub Issues (no email address needed) | `.github/ISSUE_TEMPLATE/` |
 
 ## What only you can do
