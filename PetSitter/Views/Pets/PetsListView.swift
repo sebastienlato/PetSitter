@@ -96,9 +96,9 @@ struct PetsListView: View {
 
     private var greeting: String {
         let hour = Calendar.current.component(.hour, from: .now)
-        let part = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening"
+        let part = hour < 12 ? String(localized: "Good morning") : hour < 18 ? String(localized: "Good afternoon") : String(localized: "Good evening")
         let count = store.pets.count
-        return "\(part) · your little family of \(count)"
+        return String(localized: "\(part) · your little family of \(count)")
     }
 
     private var nextUp: (entry: TimelineEntry, pet: Pet)? {
@@ -134,10 +134,10 @@ struct PetCard: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 6) {
                     if !pet.medications.isEmpty {
-                        Pill(text: "\(pet.medications.count) med\(pet.medications.count == 1 ? "" : "s")", symbol: "pills.fill", style: .glass)
+                        Pill(text: String(localized: "\(pet.medications.count) meds"), symbol: "pills.fill", style: .glass)
                     }
                     if !pet.health.allergies.isEmpty {
-                        Pill(text: "Allergy", symbol: "exclamationmark.triangle.fill", tint: Palette.danger, style: .solid)
+                        Pill(text: String(localized: "Allergy"), symbol: "exclamationmark.triangle.fill", tint: Palette.danger, style: .solid)
                     }
                     Spacer()
                     Image(systemName: "chevron.right")
@@ -157,7 +157,7 @@ struct PetCard: View {
                 HStack(spacing: 6) {
                     let count = pet.timeline.count
                     if count > 0 {
-                        Pill(text: "\(count) daily tasks", symbol: "clock.fill", style: .glass)
+                        Pill(text: String(localized: "\(count) daily tasks"), symbol: "clock.fill", style: .glass)
                     }
                     if let weight = pet.weightText {
                         Pill(text: weight, symbol: "scalemass.fill", style: .glass)
@@ -172,7 +172,7 @@ struct PetCard: View {
         .shadow(color: pet.theme.primary.opacity(0.28), radius: 18, x: 0, y: 10)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(pet.displayName), \(pet.subtitle)")
-        .accessibilityHint("Opens \(pet.displayName)'s care profile")
+        .accessibilityHint(Text("Opens the care profile of \(pet.displayName)"))
     }
 }
 
@@ -207,10 +207,10 @@ struct NextUpCard: View {
 
     private var relative: String {
         let minutes = entry.time.totalMinutes - TimeOfDay.now.totalMinutes
-        if minutes <= 1 { return "NOW" }
-        if minutes < 60 { return "IN \(minutes) MIN" }
+        if minutes <= 1 { return String(localized: "NOW") }
+        if minutes < 60 { return String(localized: "IN \(minutes) MIN") }
         let h = minutes / 60, m = minutes % 60
-        return m == 0 ? "IN \(h)H" : "IN \(h)H \(m)M"
+        return m == 0 ? String(localized: "IN \(h)H") : String(localized: "IN \(h)H \(m)M")
     }
 }
 
@@ -269,9 +269,9 @@ struct EmptyPetsView: View {
             }
 
             HStack(spacing: 18) {
-                promise("lock.fill", "Private")
-                promise("wifi.slash", "Offline")
-                promise("person.crop.circle.badge.xmark", "No account")
+                promise("lock.fill", String(localized: "Private"))
+                promise("wifi.slash", String(localized: "Offline"))
+                promise("person.crop.circle.badge.xmark", String(localized: "No account"))
             }
             .padding(.top, 4)
         }

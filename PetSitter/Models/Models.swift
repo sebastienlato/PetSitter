@@ -48,7 +48,16 @@ enum Species: String, Codable, CaseIterable, Identifiable {
         }
     }
 
-    var label: String { rawValue.capitalized }
+    var label: String {
+        switch self {
+        case .dog: String(localized: "Dog")
+        case .cat: String(localized: "Cat")
+        case .rabbit: String(localized: "Rabbit")
+        case .bird: String(localized: "Bird")
+        case .fish: String(localized: "Fish")
+        case .other: String(localized: "Other pet")
+        }
+    }
 }
 
 enum Sex: String, Codable, CaseIterable, Identifiable {
@@ -56,9 +65,9 @@ enum Sex: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .male: "Male"
-        case .female: "Female"
-        case .unknown: "Unknown"
+        case .male: String(localized: "Male")
+        case .female: String(localized: "Female")
+        case .unknown: String(localized: "Unknown")
         }
     }
     var symbol: String {
@@ -75,10 +84,10 @@ enum Compatibility: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .unknown: "Unknown"
-        case .yes: "Great"
-        case .caution: "With care"
-        case .no: "No"
+        case .unknown: String(localized: "Unknown")
+        case .yes: String(localized: "Great")
+        case .caution: String(localized: "With care")
+        case .no: String(localized: "No")
         }
     }
     var color: Color {
@@ -105,14 +114,14 @@ enum RoutineKind: String, Codable, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .wake: "Wake up"
-        case .walk: "Walk"
-        case .potty: "Bathroom break"
-        case .play: "Playtime"
-        case .nap: "Nap"
-        case .grooming: "Grooming"
-        case .bedtime: "Bedtime"
-        case .other: "Other"
+        case .wake: String(localized: "Wake up")
+        case .walk: String(localized: "Walk")
+        case .potty: String(localized: "Bathroom break")
+        case .play: String(localized: "Playtime")
+        case .nap: String(localized: "Nap")
+        case .grooming: String(localized: "Grooming")
+        case .bedtime: String(localized: "Bedtime")
+        case .other: String(localized: "Other")
         }
     }
 
@@ -149,11 +158,11 @@ enum ContactRole: String, Codable, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .owner: "Owner"
-        case .backup: "Backup contact"
-        case .vet: "Veterinarian"
-        case .emergencyVet: "Emergency clinic"
-        case .other: "Other"
+        case .owner: String(localized: "Owner")
+        case .backup: String(localized: "Backup contact")
+        case .vet: String(localized: "Veterinarian")
+        case .emergencyVet: String(localized: "Emergency clinic")
+        case .other: String(localized: "Other")
         }
     }
 
@@ -284,23 +293,23 @@ struct Pet: Codable, Hashable, Identifiable {
     var createdAt = Date()
     var updatedAt = Date()
 
-    var displayName: String { name.isEmpty ? "New pet" : name }
+    var displayName: String { name.isEmpty ? String(localized: "New pet") : name }
 
     var ageText: String? {
         guard let birthday else { return nil }
         let c = Calendar.current.dateComponents([.year, .month], from: birthday, to: .now)
         let years = c.year ?? 0
         let months = c.month ?? 0
-        if years >= 1 { return years == 1 ? "1 year old" : "\(years) years old" }
-        if months >= 1 { return months == 1 ? "1 month old" : "\(months) months old" }
-        return "Newborn"
+        if years >= 1 { return String(localized: "\(years) years old") }
+        if months >= 1 { return String(localized: "\(months) months old") }
+        return String(localized: "Newborn")
     }
 
     var shortAge: String? {
         guard let birthday else { return nil }
         let c = Calendar.current.dateComponents([.year, .month], from: birthday, to: .now)
-        if let y = c.year, y >= 1 { return "\(y) yr" }
-        return "\(c.month ?? 0) mo"
+        if let y = c.year, y >= 1 { return String(localized: "\(y) yr") }
+        return String(localized: "\(c.month ?? 0) mo")
     }
 
     var weightText: String? {
@@ -316,14 +325,14 @@ struct Pet: Codable, Hashable, Identifiable {
     /// Things a sitter must not miss: allergies, conditions, meds, fears.
     var alerts: [String] {
         var out: [String] = []
-        if !health.allergies.isEmpty { out.append("Allergies: \(health.allergies)") }
-        if !feeding.forbiddenFoods.isEmpty { out.append("Never feed: \(feeding.forbiddenFoods)") }
+        if !health.allergies.isEmpty { out.append(String(localized: "Allergies: \(health.allergies)")) }
+        if !feeding.forbiddenFoods.isEmpty { out.append(String(localized: "Never feed: \(feeding.forbiddenFoods)")) }
         if !medications.isEmpty {
             let names = medications.map { $0.name }.filter { !$0.isEmpty }.joined(separator: ", ")
-            out.append("Medication required: \(names)")
+            out.append(String(localized: "Medication required: \(names)"))
         }
-        if !health.conditions.isEmpty { out.append("Condition: \(health.conditions)") }
-        if !health.restrictions.isEmpty { out.append("Restrictions: \(health.restrictions)") }
+        if !health.conditions.isEmpty { out.append(String(localized: "Condition: \(health.conditions)")) }
+        if !health.restrictions.isEmpty { out.append(String(localized: "Restrictions: \(health.restrictions)")) }
         return out
     }
 
@@ -333,7 +342,7 @@ struct Pet: Codable, Hashable, Identifiable {
         for meal in feeding.meals {
             entries.append(TimelineEntry(
                 id: "meal-\(meal.id)", petID: id, time: meal.time, kind: .meal,
-                title: meal.label.isEmpty ? "Meal" : meal.label,
+                title: meal.label.isEmpty ? String(localized: "Meal") : meal.label,
                 detail: meal.amount, symbol: "fork.knife", color: Color(hex: 0xFF8A3D)
             ))
         }
@@ -341,8 +350,8 @@ struct Pet: Codable, Hashable, Identifiable {
             for (index, time) in med.times.enumerated() {
                 entries.append(TimelineEntry(
                     id: "med-\(med.id)-\(index)", petID: id, time: time, kind: .medication,
-                    title: med.name.isEmpty ? "Medication" : med.name,
-                    detail: [med.dosage, med.withFood ? "with food" : ""].filter { !$0.isEmpty }.joined(separator: " · "),
+                    title: med.name.isEmpty ? String(localized: "Medication") : med.name,
+                    detail: [med.dosage, med.withFood ? String(localized: "with food") : ""].filter { !$0.isEmpty }.joined(separator: " · "),
                     symbol: "pills.fill", color: Color(hex: 0xE5484D)
                 ))
             }
@@ -403,17 +412,17 @@ enum ShareFormat: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .passport: "Care Passport"
-        case .card: "Quick Card"
-        case .text: "Plain Text"
+        case .passport: String(localized: "Care Passport")
+        case .card: String(localized: "Quick Card")
+        case .text: String(localized: "Plain Text")
         }
     }
 
     var subtitle: String {
         switch self {
-        case .passport: "Beautiful PDF with photos"
-        case .card: "Image for any messenger"
-        case .text: "Paste anywhere"
+        case .passport: String(localized: "Beautiful PDF with photos")
+        case .card: String(localized: "Image for any messenger")
+        case .text: String(localized: "Paste anywhere")
         }
     }
 
@@ -464,7 +473,7 @@ struct SittingSession: Codable, Hashable, Identifiable {
         max(0, Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: start), to: Calendar.current.startOfDay(for: end)).day ?? 0)
     }
 
-    var displayTitle: String { title.isEmpty ? "Sitting session" : title }
+    var displayTitle: String { title.isEmpty ? String(localized: "Sitting session") : title }
 }
 
 // MARK: - Settings

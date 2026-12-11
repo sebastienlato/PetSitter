@@ -15,9 +15,11 @@
 | Data safety: older saved data loads after future updates; unreadable files are moved to `Recovery/` instead of being overwritten | `Models.swift` (bottom), `PetStore.read` |
 | Memory-safe image cache | `PhotoStore` |
 | VoiceOver labels on the key custom controls | pet cards, Today rows, share options |
-| Unit tests (9) for data compatibility, schedule and exports | `PetSitterTests/PetSitterTests.swift` |
+| Unit tests (11) for data compatibility, schedule, exports and French | `PetSitterTests/PetSitterTests.swift` |
+| French localization: app, exported PDF/image/text, sample pets, permission prompts | `PetSitter/Localizable.xcstrings`, `PetSitter/InfoPlist.xcstrings` |
 | Screenshots for iPhone 6.9" and iPad 13" | `AppStore/Screenshots/` |
-| Listing copy, keywords, review notes, privacy answers | `AppStore/Listing.md` |
+| Listing copy, keywords, review notes, privacy answers (English and French) | `AppStore/Listing.md` |
+| French screenshots | `AppStore/Screenshots/fr/` |
 | Privacy policy and support pages, live on GitHub Pages | `AppStore/privacy-policy.html`, `AppStore/support.html` |
 | Support requests through GitHub Issues (no email address needed) | `.github/ISSUE_TEMPLATE/` |
 
@@ -45,10 +47,24 @@ xcrun simctl launch booted com.lato.PetSitter -demo -tab pets
 xcrun simctl io booted screenshot shot.png
 ```
 
+For French, add `-AppleLanguages "(fr)" -AppleLocale fr_CA` to the launch command, on a fresh install so the sample pets are created in French.
+
 Use the **iPhone 18 Pro Max** simulator for 6.9" (1320 × 2868) and **iPad Pro 13-inch** for 13" (2064 × 2752). Convert to JPEG before uploading, because App Store Connect can reject PNGs with an alpha channel: `sips -s format jpeg shot.png --out shot.jpg`.
+
+## Adding or changing text
+
+All user-facing text goes through the String Catalog. Xcode adds new strings to `PetSitter/Localizable.xcstrings` when you build. Then add the French version, either in Xcode's catalog editor or in `Tools/translations_fr.py`, and run:
+
+```bash
+python3 Tools/translations_fr.py PetSitter/Localizable.xcstrings
+```
+
+The script lists any string that is still missing a French translation.
+
+To check the app in French without changing the simulator's language, launch it with `-AppleLanguages "(fr)" -AppleLocale fr_CA`. In Xcode: Product → Scheme → Edit Scheme → Run → Options → App Language → French.
 
 ## Ideas for version 1.1
 
-- French localization (the app and the exported documents)
+- Choose the language of the exported documents separately from the app's language
 - Care reminders with local notifications
 - Real photos in the App Store screenshots

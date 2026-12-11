@@ -88,10 +88,10 @@ struct TodayView: View {
     }
 
     private func headline(done: Int, total: Int) -> String {
-        if total == 0 { return "A quiet day" }
-        if done == total { return "Everyone is happy and cared for 🎉" }
-        if done == 0 { return "Let's take care of the family" }
-        return "Great job, keep it going!"
+        if total == 0 { return String(localized: "A quiet day") }
+        if done == total { return String(localized: "Everyone is happy and cared for 🎉") }
+        if done == 0 { return String(localized: "Let's take care of the family") }
+        return String(localized: "Great job, keep it going!")
     }
 
     // MARK: Filter
@@ -99,7 +99,7 @@ struct TodayView: View {
     private var filterChips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 10) {
-                chip(title: "Everyone", isOn: filter == nil) {
+                chip(title: String(localized: "Everyone"), isOn: filter == nil) {
                     Image(systemName: "pawprint.fill")
                         .font(.system(size: 12, weight: .bold))
                         .foregroundStyle(.white)
@@ -238,9 +238,9 @@ struct TodayRow: View {
                 .opacity(isDone ? 0.75 : 1)
             }
             .buttonStyle(PressableStyle())
-            .accessibilityLabel("\(entry.title) for \(pet.displayName) at \(entry.time.formatted)")
-            .accessibilityValue(isDone ? "Done" : "Not done")
-            .accessibilityHint(isDone ? "Double-tap to mark as not done" : "Double-tap to mark as done")
+            .accessibilityLabel(Text("\(entry.title) for \(pet.displayName) at \(entry.time.formatted)"))
+            .accessibilityValue(isDone ? Text("Done") : Text("Not done"))
+            .accessibilityHint(isDone ? Text("Double-tap to mark as not done") : Text("Double-tap to mark as done"))
             .padding(.vertical, 5)
             .sensoryFeedback(.success, trigger: isDone) { _, new in new }
         }

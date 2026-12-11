@@ -60,13 +60,13 @@ struct ContentView: View {
             store.settings.ownerPhone = "(514) 555-0107"
             let pets = store.pets
             var session = SittingSession()
-            session.title = "Weekend at the cottage"
+            session.title = String(localized: "Weekend at the cottage")
             session.petIDs = pets.prefix(2).map(\.id)
             let friday = Calendar.current.nextDate(after: .now, matching: DateComponents(weekday: 6), matchingPolicy: .nextTime) ?? .now
             session.start = Calendar.current.startOfDay(for: friday)
             session.end = Calendar.current.date(byAdding: .day, value: 2, to: session.start) ?? session.start
             session.sitterName = "Emma"
-            session.notes = "Luna is on ear drops until Sunday. The spare key is under the blue flower pot."
+            session.notes = String(localized: "Luna is on ear drops until Sunday. The spare key is under the blue flower pot.")
             store.upsert(session)
             let entries = pets.flatMap(\.timeline).sorted { $0.time < $1.time }
             entries.prefix(6).forEach { store.toggle($0) }
@@ -84,7 +84,7 @@ struct ContentView: View {
             isLocked = false
             return
         }
-        context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Unlock your pets' care information") { success, _ in
+        context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: String(localized: "Unlock your pets' care information")) { success, _ in
             Task { @MainActor in
                 if success {
                     withAnimation(.easeOut(duration: 0.25)) { isLocked = false }

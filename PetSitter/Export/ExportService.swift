@@ -27,7 +27,7 @@ enum ExportService {
                 let renderer = ImageRenderer(content: view)
                 renderer.scale = 3
                 guard let image = renderer.uiImage, let data = image.pngData() else { continue }
-                let url = StorageLocation.exports.appendingPathComponent("\(fileSafe(pet.displayName)) – Care Card.png")
+                let url = StorageLocation.exports.appendingPathComponent("\(fileSafe(pet.displayName)) – \(String(localized: "Care Card")).png")
                 try? data.write(to: url, options: .atomic)
                 result.urls.append(url)
                 result.previews.append(image)
@@ -104,7 +104,7 @@ enum ExportService {
         let data = NSMutableData()
         var mediaBox = CGRect(origin: .zero, size: PS.pageSize)
         let info: [String: Any] = [
-            kCGPDFContextTitle as String: "\(title) – Care Passport",
+            kCGPDFContextTitle as String: "\(title) – \(String(localized: "Care Passport"))",
             kCGPDFContextCreator as String: "PetSitter",
         ]
         guard let consumer = CGDataConsumer(data: data as CFMutableData),
@@ -132,7 +132,7 @@ enum ExportService {
         }
         context.closePDF()
 
-        let url = StorageLocation.exports.appendingPathComponent("\(fileSafe(title)) – Care Passport.pdf")
+        let url = StorageLocation.exports.appendingPathComponent("\(fileSafe(title)) – \(String(localized: "Care Passport")).pdf")
         do {
             try (data as Data).write(to: url, options: .atomic)
             return url
@@ -154,13 +154,14 @@ enum ExportService {
         var blocks: [BlockSpec] = [.view(AnyView(PassportHeroBlock(pet: pet, options: options)))]
 
         var alerts: [String] = []
-        if options.includeHealth, !pet.health.allergies.isEmpty { alerts.append("Allergies: \(pet.health.allergies)") }
-        if options.includeFeeding, !pet.feeding.forbiddenFoods.isEmpty { alerts.append("Never feed: \(pet.feeding.forbiddenFoods)") }
+        if options.includeHealth, !pet.health.allergies.isEmpty { alerts.append(String(localized: "Allergies: \(pet.health.allergies)")) }
+        if options.includeFeeding, !pet.feeding.forbiddenFoods.isEmpty { alerts.append(String(localized: "Never feed: \(pet.feeding.forbiddenFoods)")) }
         if options.includeMedication, !pet.medications.isEmpty {
-            alerts.append("Medication required: " + pet.medications.map(\.name).filter { !$0.isEmpty }.joined(separator: ", ") + " — see schedule")
+            let names = pet.medications.map(\.name).filter { !$0.isEmpty }.joined(separator: ", ")
+            alerts.append(String(localized: "Medication required: \(names) — see schedule"))
         }
-        if options.includeHealth, !pet.health.conditions.isEmpty { alerts.append("Condition: \(pet.health.conditions)") }
-        if options.includeHealth, !pet.health.restrictions.isEmpty { alerts.append("Restrictions: \(pet.health.restrictions)") }
+        if options.includeHealth, !pet.health.conditions.isEmpty { alerts.append(String(localized: "Condition: \(pet.health.conditions)")) }
+        if options.includeHealth, !pet.health.restrictions.isEmpty { alerts.append(String(localized: "Restrictions: \(pet.health.restrictions)")) }
         if !alerts.isEmpty { blocks.append(.view(AnyView(PassportAlertBlock(alerts: alerts)))) }
 
         if options.includeSchedule {
@@ -192,7 +193,7 @@ enum ExportService {
             blocks.append(.view(AnyView(PassportContactsBlock(contacts: contacts))))
         }
         if options.includeInstructions, !pet.instructions.isEmpty {
-            blocks.append(.view(AnyView(PassportTextBlock(title: "Special instructions", symbol: "note.text",
+            blocks.append(.view(AnyView(PassportTextBlock(title: String(localized: "Special instructions"), symbol: "note.text",
                                                           color: EditorSection.instructions.color, text: pet.instructions, highlighted: true))))
         }
         if options.includePhotos, !pet.gallery.isEmpty {
@@ -223,35 +224,33 @@ enum ExportService {
 
     static func plainText(pets: [Pet], options: ShareOptions, session: SittingSession?, store: PetStore, generatedAt: Date) -> String {
         var lines: [String] = []
+        let divider = ["", "━━━━━━━━━━━━━━", ""]
+        func heading(_ emoji: String, _ title: String) -> [String] { ["", "\(emoji) \(title.uppercased())"] }
 
         if let session {
             lines.append("🗓 \(session.displayTitle.uppercased())")
-            lines.append(session.dateRangeText + (session.sitterName.isEmpty ? "" : " · for \(session.sitterName)"))
+            lines.append(session.dateRangeText + (session.sitterName.isEmpty ? "" : " · " + String(localized: "for \(session.sitterName)")))
             if !session.notes.isEmpty {
-                lines.append("")
-                lines.append("⭐️ Notes for this stay")
-                lines.append(session.notes)
+                lines += ["", "⭐️ " + String(localized: "Notes for this stay"), session.notes]
             }
-            lines.append("")
-            lines.append("━━━━━━━━━━━━━━")
-            lines.append("")
+            lines += divider
         }
 
         for (index, pet) in pets.enumerated() {
-            if index > 0 { lines += ["", "━━━━━━━━━━━━━━", ""] }
+            if index > 0 { lines += divider }
             lines.append("🐾 \(pet.displayName.uppercased())")
             var facts = [pet.subtitle]
             if let w = pet.weightText { facts.append(w) }
             if pet.sex != .unknown { facts.append(pet.sex.label) }
             lines.append(facts.joined(separator: " · "))
-            if options.includeIdentification, !pet.microchip.isEmpty { lines.append("Microchip: \(pet.microchip)") }
+            if options.includeIdentification, !pet.microchip.isEmpty { lines.append(String(localized: "Microchip: \(pet.microchip)")) }
 
             var alerts: [String] = []
-            if options.includeHealth, !pet.health.allergies.isEmpty { alerts.append("Allergies: \(pet.health.allergies)") }
-            if options.includeFeeding, !pet.feeding.forbiddenFoods.isEmpty { alerts.append("Never feed: \(pet.feeding.forbiddenFoods)") }
-            if options.includeHealth, !pet.health.conditions.isEmpty { alerts.append("Condition: \(pet.health.conditions)") }
+            if options.includeHealth, !pet.health.allergies.isEmpty { alerts.append(String(localized: "Allergies: \(pet.health.allergies)")) }
+            if options.includeFeeding, !pet.feeding.forbiddenFoods.isEmpty { alerts.append(String(localized: "Never feed: \(pet.feeding.forbiddenFoods)")) }
+            if options.includeHealth, !pet.health.conditions.isEmpty { alerts.append(String(localized: "Condition: \(pet.health.conditions)")) }
             if !alerts.isEmpty {
-                lines += ["", "⚠️ IMPORTANT"] + alerts.map { "• \($0)" }
+                lines += heading("⚠️", String(localized: "Important")) + alerts.map { "• \($0)" }
             }
 
             if options.includeSchedule {
@@ -263,61 +262,64 @@ enum ExportService {
                     }
                 }
                 if !entries.isEmpty {
-                    lines += ["", "🕐 DAILY SCHEDULE"]
+                    lines += heading("🕐", String(localized: "Daily schedule"))
                     lines += entries.map { "\($0.time.formatted) — \($0.title)\($0.detail.isEmpty ? "" : " (\($0.detail))")" }
                 }
             }
 
             if options.includeFeeding, !pet.feeding.isEmpty {
-                lines += ["", "🍽 FEEDING"]
-                if !pet.feeding.foodBrand.isEmpty { lines.append("Food: \(pet.feeding.foodBrand)") }
-                if !pet.feeding.portionNotes.isEmpty { lines.append("Portions: \(pet.feeding.portionNotes)") }
-                if !pet.feeding.treats.isEmpty { lines.append("Treats: \(pet.feeding.treats)") }
+                lines += heading("🍽", String(localized: "Feeding"))
+                if !pet.feeding.foodBrand.isEmpty { lines.append(String(localized: "Food: \(pet.feeding.foodBrand)")) }
+                if !pet.feeding.portionNotes.isEmpty { lines.append(String(localized: "Portions: \(pet.feeding.portionNotes)")) }
+                if !pet.feeding.treats.isEmpty { lines.append(String(localized: "Treats: \(pet.feeding.treats)")) }
             }
 
             if options.includeMedication, !pet.medications.isEmpty {
-                lines += ["", "💊 MEDICATION"]
+                lines += heading("💊", String(localized: "Medication"))
                 for med in pet.medications {
-                    let times = med.times.sorted().map(\.formatted).joined(separator: ", ")
-                    lines.append("• \(med.name) \(med.dosage) at \(times)\(med.withFood ? ", with food" : "")".replacingOccurrences(of: "  ", with: " "))
+                    let times = med.times.sorted().map(\.formatted).formatted(.list(type: .and))
+                    var line = "• " + [med.name, med.dosage].filter { !$0.isEmpty }.joined(separator: " ")
+                    if !times.isEmpty { line += " — " + String(localized: "at \(times)") }
+                    if med.withFood { line += ", " + String(localized: "with food") }
+                    lines.append(line)
                     if !med.instructions.isEmpty { lines.append("  \(med.instructions)") }
                 }
             }
 
             if options.includeHealth, !pet.health.restrictions.isEmpty || !pet.health.specialCare.isEmpty {
-                lines += ["", "❤️ HEALTH"]
-                if !pet.health.restrictions.isEmpty { lines.append("Restrictions: \(pet.health.restrictions)") }
-                if !pet.health.specialCare.isEmpty { lines.append("Special care: \(pet.health.specialCare)") }
+                lines += heading("❤️", String(localized: "Health"))
+                if !pet.health.restrictions.isEmpty { lines.append(String(localized: "Restrictions: \(pet.health.restrictions)")) }
+                if !pet.health.specialCare.isEmpty { lines.append(String(localized: "Special care: \(pet.health.specialCare)")) }
             }
 
             if options.includeBehavior, !pet.behavior.isEmpty {
-                lines += ["", "😊 PERSONALITY"]
+                lines += heading("😊", String(localized: "Personality"))
                 if !pet.behavior.personality.isEmpty { lines.append(pet.behavior.personality) }
-                if !pet.behavior.fears.isEmpty { lines.append("Fears: \(pet.behavior.fears)") }
-                if !pet.behavior.favoriteThings.isEmpty { lines.append("Loves: \(pet.behavior.favoriteThings)") }
-                if !pet.behavior.commands.isEmpty { lines.append("Commands: \(pet.behavior.commands)") }
-                lines.append("Kids: \(pet.behavior.goodWithKids.label) · Dogs: \(pet.behavior.goodWithDogs.label) · Cats: \(pet.behavior.goodWithCats.label)")
+                if !pet.behavior.fears.isEmpty { lines.append(String(localized: "Fears: \(pet.behavior.fears)")) }
+                if !pet.behavior.favoriteThings.isEmpty { lines.append(String(localized: "Loves: \(pet.behavior.favoriteThings)")) }
+                if !pet.behavior.commands.isEmpty { lines.append(String(localized: "Commands: \(pet.behavior.commands)")) }
+                lines.append(String(localized: "Children: \(pet.behavior.goodWithKids.label) · Dogs: \(pet.behavior.goodWithDogs.label) · Cats: \(pet.behavior.goodWithCats.label)"))
             }
 
             if options.includeContacts {
                 let contacts = store.contacts(for: pet)
                 if !contacts.isEmpty {
-                    lines += ["", "📞 EMERGENCY CONTACTS"]
+                    lines += heading("📞", String(localized: "Emergency contacts"))
                     lines += contacts.map { "• \($0.role.label): \([$0.name, $0.phone].filter { !$0.isEmpty }.joined(separator: " — "))" }
                 }
             }
 
             if options.includeInstructions, !pet.instructions.isEmpty {
-                lines += ["", "📝 SPECIAL INSTRUCTIONS", pet.instructions]
+                lines += heading("📝", String(localized: "Special instructions")) + [pet.instructions]
             }
         }
 
-        lines += ["", "—", "Shared with PetSitter · \(generatedAt.formatted(date: .abbreviated, time: .shortened))"]
+        lines += ["", "—", String(localized: "Shared with PetSitter · \(generatedAt.formatted(date: .abbreviated, time: .shortened))")]
         return lines.joined(separator: "\n")
     }
 
     private static func fileSafe(_ name: String) -> String {
         let cleaned = name.components(separatedBy: CharacterSet(charactersIn: "/\\:?%*|\"<>")).joined(separator: "-")
-        return cleaned.isEmpty ? "Pet" : cleaned
+        return cleaned.isEmpty ? String(localized: "Pet") : cleaned
     }
 }

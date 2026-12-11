@@ -33,7 +33,7 @@ struct PetEditorSheet: View {
             .scrollContentBackground(.hidden)
             .background(Palette.canvas)
             .tint(Palette.ember)
-            .navigationTitle(isNew ? "New Pet" : section.title)
+            .navigationTitle(isNew ? String(localized: "New Pet") : section.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -115,7 +115,7 @@ struct PhotoThumbRow: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.rounded(.subheadline, weight: .semibold))
-                Button(fileName == nil ? "Add photo" : "Replace photo") { picking = true }
+                Button(fileName == nil ? String(localized: "Add photo") : String(localized: "Replace photo")) { picking = true }
                     .font(.rounded(.subheadline, weight: .medium))
                     .buttonStyle(.borderless)
             }
@@ -159,7 +159,7 @@ struct BasicsForm: View {
                 .buttonStyle(PressableStyle())
 
                 HStack(spacing: 16) {
-                    Button(pet.photoFileName == nil ? "Add photo" : "Change photo") { picking = true }
+                    Button(pet.photoFileName == nil ? String(localized: "Add photo") : String(localized: "Change photo")) { picking = true }
                     if pet.photoFileName != nil {
                         Button("Remove", role: .destructive) { pet.photoFileName = nil }
                     }
@@ -247,7 +247,7 @@ struct BasicsForm: View {
         } header: {
             Text("Signature color")
         } footer: {
-            Text("Used for \(pet.name.isEmpty ? "your pet" : pet.name)'s cards and care passport.")
+            Text("Used for this pet's cards and care passport.")
         }
     }
 }
@@ -263,7 +263,7 @@ struct FeedingForm: View {
             TextField("Brand & type (e.g. Royal Canin Adult)", text: $pet.feeding.foodBrand)
             TextField("Portion notes", text: $pet.feeding.portionNotes, axis: .vertical)
                 .lineLimit(2...5)
-            PhotoThumbRow(title: "Food packaging", fileName: pet.feeding.foodPhotoFileName) { image in
+            PhotoThumbRow(title: String(localized: "Food packaging"), fileName: pet.feeding.foodPhotoFileName) { image in
                 if let name = PhotoStore.save(image) {
                     track(name)
                     pet.feeding.foodPhotoFileName = name
@@ -295,7 +295,7 @@ struct FeedingForm: View {
                     pet.feeding.meals.append(Meal(time: TimeOfDay(hour: min(next, 21)), label: defaultMealName, amount: ""))
                 }
             } label: {
-                FormIconLabel(title: "Add meal", symbol: "plus.circle.fill", color: EditorSection.feeding.color)
+                FormIconLabel(title: String(localized: "Add meal"), symbol: "plus.circle.fill", color: EditorSection.feeding.color)
             }
         } header: {
             Text("Meals")
@@ -311,9 +311,9 @@ struct FeedingForm: View {
 
     private var defaultMealName: String {
         switch pet.feeding.meals.count {
-        case 0: "Breakfast"
-        case 1: "Dinner"
-        default: "Meal"
+        case 0: String(localized: "Breakfast")
+        case 1: String(localized: "Dinner")
+        default: String(localized: "Meal")
         }
     }
 }
@@ -352,13 +352,13 @@ struct MedicationForm: View {
                         med.times.append(candidate)
                     }
                 } label: {
-                    FormIconLabel(title: "Add a time", symbol: "plus.circle.fill", color: EditorSection.medication.color)
+                    FormIconLabel(title: String(localized: "Add a time"), symbol: "plus.circle.fill", color: EditorSection.medication.color)
                 }
 
                 Toggle("Give with food", isOn: $med.withFood)
                 TextField("How to give it (e.g. hide in cheese)", text: $med.instructions, axis: .vertical)
                     .lineLimit(2...5)
-                PhotoThumbRow(title: "Medication photo", fileName: med.photoFileName) { image in
+                PhotoThumbRow(title: String(localized: "Medication photo"), fileName: med.photoFileName) { image in
                     if let name = PhotoStore.save(image) {
                         track(name)
                         med.photoFileName = name
@@ -370,7 +370,7 @@ struct MedicationForm: View {
                     withAnimation { pet.medications.removeAll { $0.id == med.id } }
                 }
             } header: {
-                Text(med.name.isEmpty ? "Medication" : med.name)
+                Text(med.name.isEmpty ? String(localized: "Medication") : med.name)
             }
         }
 
@@ -378,7 +378,7 @@ struct MedicationForm: View {
             Button {
                 withAnimation { pet.medications.append(Medication(times: [TimeOfDay(hour: 8)])) }
             } label: {
-                FormIconLabel(title: "Add medication", symbol: "pills.fill", color: EditorSection.medication.color)
+                FormIconLabel(title: String(localized: "Add medication"), symbol: "pills.fill", color: EditorSection.medication.color)
             }
         } footer: {
             Text("Each dose time is added to the daily schedule. Always follow your veterinarian's prescription.")
@@ -563,7 +563,7 @@ struct ContactsForm: View {
                     }
                 }
             } label: {
-                FormIconLabel(title: "Add contact", symbol: "plus.circle.fill", color: EditorSection.contacts.color)
+                FormIconLabel(title: String(localized: "Add contact"), symbol: "plus.circle.fill", color: EditorSection.contacts.color)
             }
         }
     }
@@ -591,7 +591,7 @@ struct GalleryForm: View {
             .onDelete { pet.gallery.remove(atOffsets: $0) }
 
             Button { picking = true } label: {
-                FormIconLabel(title: "Add photo", symbol: "camera.fill", color: EditorSection.gallery.color)
+                FormIconLabel(title: String(localized: "Add photo"), symbol: "camera.fill", color: EditorSection.gallery.color)
             }
             .photoSource(isPresented: $picking) { image in
                 if let name = PhotoStore.save(image) {

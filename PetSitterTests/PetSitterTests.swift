@@ -128,3 +128,24 @@ struct ExportTests {
         #expect(!text.contains("MEDICATION"))
     }
 }
+
+@MainActor
+struct LocalizationTests {
+    private var french: Bundle? {
+        Bundle.main.path(forResource: "fr", ofType: "lproj").flatMap(Bundle.init(path:))
+    }
+
+    @Test func frenchTranslationsShipInTheApp() throws {
+        let fr = try #require(french)
+        #expect(fr.localizedString(forKey: "Care Passport", value: nil, table: nil) == "Passeport de soins")
+        #expect(fr.localizedString(forKey: "My Pets", value: nil, table: nil) == "Mes animaux")
+    }
+
+    @Test func frenchPluralsUseTheRightForm() throws {
+        let fr = try #require(french)
+        let format = fr.localizedString(forKey: "%lld nights", value: nil, table: nil)
+        let locale = Locale(identifier: "fr_CA")
+        #expect(String(format: format, locale: locale, 1) == "1 nuit")
+        #expect(String(format: format, locale: locale, 3) == "3 nuits")
+    }
+}

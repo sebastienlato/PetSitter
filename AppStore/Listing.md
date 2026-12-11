@@ -155,3 +155,83 @@ Suggested order and captions, if you later add a caption frame:
 6. **Today** — "Check off care as you go"
 
 The screenshots use the built-in sample pets, which have illustrated placeholders instead of photos. Screenshots with real photos of your own dogs will convert better. To retake them, see `README.md`.
+
+---
+
+# French listing — Français (Canada) and Français (France)
+
+In App Store Connect, add a localization (App Information → Localizable Information → **+**) for **French (Canada)** and, if you also want France, **French**. Paste the same text in both. The app itself is written in Québec-friendly French (déjeuner / dîner / souper, fin de semaine, courriel), which reads naturally to Canadian users and is still understood in France.
+
+| Field | Value |
+|---|---|
+| **Name** (30 max) | `PetSitter: Passeport de soins` |
+| **Subtitle** (30 max) | `Les soins de votre animal` |
+| **Privacy Policy URL** | same as English |
+
+### Promotional text (170 max)
+
+```
+Vous partez? Transformez les repas, médicaments et la routine de votre animal en un magnifique passeport de soins, envoyé à votre gardien en un geste. Sans compte.
+```
+
+### Description
+
+```
+Tout ce dont votre gardien a besoin pour prendre soin de votre animal — en un geste.
+
+PetSitter transforme tout ce que vous savez sur votre animal en un magnifique passeport de soins, prêt à imprimer. Entrez l’information une seule fois : photos, repas, médicaments, routine quotidienne, santé, personnalité et contacts d’urgence. Ensuite, chaque fois que quelqu’un garde votre animal, envoyez-le en un geste par Messages, WhatsApp, courriel ou AirDrop.
+
+Votre gardien n’a besoin ni de l’app, ni d’un compte, ni d’un téléphone en particulier. Il ouvre simplement le PDF, l’image ou le texte.
+
+PASSEPORT DE SOINS
+• Un PDF professionnel avec la photo de votre animal, ses allergies et ses mises en garde en premier
+• Un horaire clair qui combine repas, médicaments et promenades — avec cases à cocher
+• Alimentation, médicaments, santé, comportement et contacts, joliment présentés
+• Des photos du sac de nourriture, du flacon de médicament, du harnais et des jouets préférés
+• Un seul document pour plusieurs animaux
+
+TROIS FAÇONS DE PARTAGER
+• Passeport de soins — un PDF de plusieurs pages, prêt à imprimer
+• Fiche express — une seule image, parfaite pour un texto
+• Texte simple — à coller n’importe où
+Choisissez exactement quoi inclure : retirez les détails de santé, le numéro de micropuce ou les contacts d’un simple geste.
+
+GARDES
+Vous partez la fin de semaine? Créez une garde avec les dates, les animaux et le nom du gardien, et ajoutez des notes pour ce séjour seulement (« gouttes pour les oreilles jusqu’à dimanche », « clé de secours sous le pot bleu »). Les fiches permanentes restent intactes, et le gardien reçoit une page couverture personnalisée.
+
+AUJOURD’HUI
+Voyez la journée de tous vos animaux sur un seul horaire, cochez les repas, médicaments et promenades au fur et à mesure, et sachez ce qui s’en vient d’un coup d’œil.
+
+POUR TOUS LES ANIMAUX
+Chiens, chats, lapins, oiseaux, poissons et plus — chacun avec sa propre couleur signature.
+
+CONFIDENTIEL DÈS LA CONCEPTION
+• Aucun compte, aucune inscription, aucun abonnement
+• Fonctionne entièrement hors ligne
+• Vos informations ne quittent jamais votre appareil, sauf si vous les partagez
+• Pas de publicité, pas de pistage, pas d’analytique
+• Verrouillage Face ID optionnel
+• Sauvegardez tout dans un seul fichier et restaurez-le sur un nouvel iPhone
+
+Créez une fois. Mettez à jour en tout temps. Partagez instantanément.
+```
+
+### Keywords (100 max)
+
+```
+chien,chat,gardiennage,gardien,soins,médicament,vétérinaire,horaire,repas,chiot,pension,garde
+```
+
+### What's New (1.0)
+
+```
+Bienvenue dans PetSitter! Créez un passeport de soins pour chaque animal et partagez-le avec votre gardien en un geste.
+```
+
+### Screenshots
+
+French screenshots are in `AppStore/Screenshots/fr/`: 6 for iPhone 6.9" and 2 for iPad 13". For any size you don't upload, App Store Connect uses the English ones.
+
+### Review notes
+
+The English review notes are enough. Reviewers can switch the device language to check the French version.

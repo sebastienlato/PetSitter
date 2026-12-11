@@ -42,7 +42,7 @@ struct SettingsView: View {
 
                 Section {
                     Toggle(isOn: $store.settings.appLockEnabled) {
-                        FormIconLabel(title: "Lock with Face ID", symbol: "faceid", color: Palette.sky)
+                        FormIconLabel(title: String(localized: "Lock with Face ID"), symbol: "faceid", color: Palette.sky)
                     }
                     .tint(Palette.ember)
                 } header: {
@@ -56,13 +56,13 @@ struct SettingsView: View {
                         do {
                             backupItem = BackupItem(url: try store.makeBackup())
                         } catch {
-                            message = "The backup could not be created: \(error.localizedDescription)"
+                            message = String(localized: "The backup could not be created: \(error.localizedDescription)")
                         }
                     } label: {
-                        FormIconLabel(title: "Export backup", symbol: "arrow.up.doc.fill", color: Palette.success)
+                        FormIconLabel(title: String(localized: "Export backup"), symbol: "arrow.up.doc.fill", color: Palette.success)
                     }
                     Button { importing = true } label: {
-                        FormIconLabel(title: "Restore from backup", symbol: "arrow.down.doc.fill", color: Palette.violet)
+                        FormIconLabel(title: String(localized: "Restore from backup"), symbol: "arrow.down.doc.fill", color: Palette.violet)
                     }
                 } header: {
                     Text("Backup")
@@ -73,9 +73,9 @@ struct SettingsView: View {
                 Section("Data") {
                     Button {
                         withAnimation { store.loadSamples() }
-                        message = "Charlie, Luna and Milo have joined the family."
+                        message = String(localized: "Charlie, Luna and Milo have joined the family.")
                     } label: {
-                        FormIconLabel(title: "Add sample pets", symbol: "sparkles", color: Palette.warning)
+                        FormIconLabel(title: String(localized: "Add sample pets"), symbol: "sparkles", color: Palette.warning)
                     }
                     Button(role: .destructive) { confirmErase = true } label: {
                         Label("Erase all data", systemImage: "trash.fill")
@@ -109,9 +109,9 @@ struct SettingsView: View {
                 case .success(let url):
                     do {
                         let count = try store.restore(from: url)
-                        message = "Restored \(count) pet\(count == 1 ? "" : "s")."
+                        message = String(localized: "Restored \(count) pets.")
                     } catch {
-                        message = "This file is not a valid PetSitter backup."
+                        message = String(localized: "This file is not a valid PetSitter backup.")
                     }
                 case .failure(let error):
                     message = error.localizedDescription
@@ -146,8 +146,8 @@ struct SettingsView: View {
                     .font(.rounded(.subheadline, weight: .medium))
                     .foregroundStyle(Palette.inkSecondary)
                 HStack(spacing: 6) {
-                    Pill(text: "\(store.pets.count) pets", symbol: "pawprint.fill")
-                    Pill(text: "100% offline", symbol: "wifi.slash", tint: Palette.success)
+                    Pill(text: String(localized: "\(store.pets.count) pets"), symbol: "pawprint.fill")
+                    Pill(text: String(localized: "100% offline"), symbol: "wifi.slash", tint: Palette.success)
                 }
                 .padding(.top, 2)
             }

@@ -6,15 +6,15 @@ enum EditorSection: String, Identifiable, CaseIterable {
 
     var title: String {
         switch self {
-        case .basics: "Profile"
-        case .feeding: "Feeding"
-        case .medication: "Medication"
-        case .routine: "Daily Routine"
-        case .health: "Health"
-        case .behavior: "Personality & Behavior"
-        case .contacts: "Emergency Contacts"
-        case .instructions: "Special Instructions"
-        case .gallery: "Photos"
+        case .basics: String(localized: "Profile")
+        case .feeding: String(localized: "Feeding")
+        case .medication: String(localized: "Medication")
+        case .routine: String(localized: "Daily Routine")
+        case .health: String(localized: "Health")
+        case .behavior: String(localized: "Personality & Behavior")
+        case .contacts: String(localized: "Emergency Contacts")
+        case .instructions: String(localized: "Special Instructions")
+        case .gallery: String(localized: "Photos")
         }
     }
 
@@ -174,11 +174,11 @@ struct PetDetailView: View {
     private func factsRow(_ pet: Pet) -> some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 10) {
-                fact(pet.species.label, "Species", pet.species.symbol, pet.theme.primary)
-                if let age = pet.shortAge { fact(age, "Age", "birthday.cake.fill", Color(hex: 0xEC4899)) }
-                if let weight = pet.weightText { fact(weight, "Weight", "scalemass.fill", Palette.sky) }
-                if pet.sex != .unknown { fact(pet.sex.label, "Sex", pet.sex.symbol, Palette.violet) }
-                if !pet.microchip.isEmpty { fact("Chipped", "Microchip", "wave.3.right", Palette.success) }
+                fact(pet.species.label, String(localized: "Species"), pet.species.symbol, pet.theme.primary)
+                if let age = pet.shortAge { fact(age, String(localized: "Age"), "birthday.cake.fill", Color(hex: 0xEC4899)) }
+                if let weight = pet.weightText { fact(weight, String(localized: "Weight"), "scalemass.fill", Palette.sky) }
+                if pet.sex != .unknown { fact(pet.sex.label, String(localized: "Sex"), pet.sex.symbol, Palette.violet) }
+                if !pet.microchip.isEmpty { fact(String(localized: "Chipped"), String(localized: "Microchip"), "wave.3.right", Palette.success) }
             }
             .padding(.horizontal, 2)
             .padding(.vertical, 6)
@@ -243,11 +243,11 @@ struct PetDetailView: View {
         let entries = pet.timeline
         return Group {
             if entries.isEmpty {
-                EmptySectionButton(title: "Build the daily routine", symbol: "clock.fill", color: EditorSection.routine.color) {
+                EmptySectionButton(title: String(localized: "Build the daily routine"), symbol: "clock.fill", color: EditorSection.routine.color) {
                     editing = .routine
                 }
             } else {
-                DetailCard(section: .routine, title: "Daily Schedule", onEdit: { editing = .routine }) {
+                DetailCard(section: .routine, title: String(localized: "Daily Schedule"), onEdit: { editing = .routine }) {
                     VStack(spacing: 0) {
                         ForEach(Array(entries.enumerated()), id: \.element.id) { index, entry in
                             TimelineRow(entry: entry, isFirst: index == 0, isLast: index == entries.count - 1)
@@ -263,13 +263,13 @@ struct PetDetailView: View {
     @ViewBuilder
     private func feedingCard(_ pet: Pet) -> some View {
         if pet.feeding.isEmpty {
-            EmptySectionButton(title: "Add feeding info", symbol: "fork.knife", color: EditorSection.feeding.color) { editing = .feeding }
+            EmptySectionButton(title: String(localized: "Add feeding info"), symbol: "fork.knife", color: EditorSection.feeding.color) { editing = .feeding }
         } else {
             DetailCard(section: .feeding, onEdit: { editing = .feeding }) {
                 HStack(alignment: .top, spacing: 14) {
                     VStack(alignment: .leading, spacing: 14) {
-                        LabeledText(label: "Food", value: pet.feeding.foodBrand)
-                        LabeledText(label: "Portions", value: pet.feeding.portionNotes)
+                        LabeledText(label: String(localized: "Food"), value: pet.feeding.foodBrand)
+                        LabeledText(label: String(localized: "Portions"), value: pet.feeding.portionNotes)
                     }
                     if let image = PhotoStore.image(named: pet.feeding.foodPhotoFileName) {
                         Image(uiImage: image).resizable().scaledToFill()
@@ -280,12 +280,12 @@ struct PetDetailView: View {
                 if !pet.feeding.meals.isEmpty {
                     FlowRow(spacing: 8) {
                         ForEach(pet.feeding.meals.sorted { $0.time < $1.time }) { meal in
-                            Pill(text: "\(meal.label) · \(meal.time.formatted)\(meal.amount.isEmpty ? "" : " · \(meal.amount)")",
+                            Pill(text: [meal.label, meal.time.formatted, meal.amount].filter { !$0.isEmpty }.joined(separator: " · "),
                                  symbol: "clock.fill", tint: EditorSection.feeding.color)
                         }
                     }
                 }
-                LabeledText(label: "Treats", value: pet.feeding.treats)
+                LabeledText(label: String(localized: "Treats"), value: pet.feeding.treats)
                 if !pet.feeding.forbiddenFoods.isEmpty {
                     HStack(spacing: 10) {
                         Image(systemName: "nosign").foregroundStyle(Palette.danger).font(.system(size: 16, weight: .bold))
@@ -305,7 +305,7 @@ struct PetDetailView: View {
     @ViewBuilder
     private func medicationCard(_ pet: Pet) -> some View {
         if pet.medications.isEmpty {
-            EmptySectionButton(title: "Add medication", symbol: "pills.fill", color: EditorSection.medication.color) { editing = .medication }
+            EmptySectionButton(title: String(localized: "Add medication"), symbol: "pills.fill", color: EditorSection.medication.color) { editing = .medication }
         } else {
             DetailCard(section: .medication, onEdit: { editing = .medication }) {
                 ForEach(pet.medications) { med in
@@ -316,7 +316,7 @@ struct PetDetailView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                         }
                         VStack(alignment: .leading, spacing: 6) {
-                            Text(med.name.isEmpty ? "Medication" : med.name)
+                            Text(med.name.isEmpty ? String(localized: "Medication") : med.name)
                                 .font(.rounded(.headline, weight: .bold))
                                 .foregroundStyle(Palette.ink)
                             if !med.dosage.isEmpty {
@@ -327,7 +327,7 @@ struct PetDetailView: View {
                                     Pill(text: time.formatted, symbol: "clock.fill", tint: EditorSection.medication.color)
                                 }
                                 if med.withFood {
-                                    Pill(text: "With food", symbol: "fork.knife", tint: EditorSection.feeding.color)
+                                    Pill(text: String(localized: "With food"), symbol: "fork.knife", tint: EditorSection.feeding.color)
                                 }
                             }
                             if !med.instructions.isEmpty {
@@ -345,13 +345,13 @@ struct PetDetailView: View {
     @ViewBuilder
     private func healthCard(_ pet: Pet) -> some View {
         if pet.health.isEmpty {
-            EmptySectionButton(title: "Add health information", symbol: "heart.text.clipboard.fill", color: EditorSection.health.color) { editing = .health }
+            EmptySectionButton(title: String(localized: "Add health information"), symbol: "heart.text.clipboard.fill", color: EditorSection.health.color) { editing = .health }
         } else {
             DetailCard(section: .health, onEdit: { editing = .health }) {
-                LabeledText(label: "Allergies", value: pet.health.allergies, symbol: "allergens")
-                LabeledText(label: "Medical conditions", value: pet.health.conditions, symbol: "cross.case.fill")
-                LabeledText(label: "Restrictions", value: pet.health.restrictions, symbol: "hand.raised.fill")
-                LabeledText(label: "Special care", value: pet.health.specialCare, symbol: "sparkles")
+                LabeledText(label: String(localized: "Allergies"), value: pet.health.allergies, symbol: "allergens")
+                LabeledText(label: String(localized: "Medical conditions"), value: pet.health.conditions, symbol: "cross.case.fill")
+                LabeledText(label: String(localized: "Restrictions"), value: pet.health.restrictions, symbol: "hand.raised.fill")
+                LabeledText(label: String(localized: "Special care"), value: pet.health.specialCare, symbol: "sparkles")
             }
         }
     }
@@ -359,17 +359,17 @@ struct PetDetailView: View {
     @ViewBuilder
     private func behaviorCard(_ pet: Pet) -> some View {
         if pet.behavior.isEmpty {
-            EmptySectionButton(title: "Describe their personality", symbol: "face.smiling.inverse", color: EditorSection.behavior.color) { editing = .behavior }
+            EmptySectionButton(title: String(localized: "Describe their personality"), symbol: "face.smiling.inverse", color: EditorSection.behavior.color) { editing = .behavior }
         } else {
             DetailCard(section: .behavior, onEdit: { editing = .behavior }) {
-                LabeledText(label: "Personality", value: pet.behavior.personality)
-                LabeledText(label: "Fears", value: pet.behavior.fears)
-                LabeledText(label: "Favorite things", value: pet.behavior.favoriteThings)
-                LabeledText(label: "Commands", value: pet.behavior.commands)
+                LabeledText(label: String(localized: "Personality"), value: pet.behavior.personality)
+                LabeledText(label: String(localized: "Fears"), value: pet.behavior.fears)
+                LabeledText(label: String(localized: "Favorite things"), value: pet.behavior.favoriteThings)
+                LabeledText(label: String(localized: "Commands"), value: pet.behavior.commands)
                 HStack(spacing: 8) {
-                    compat("Kids", "figure.and.child.holdinghands", pet.behavior.goodWithKids)
-                    compat("Dogs", "dog.fill", pet.behavior.goodWithDogs)
-                    compat("Cats", "cat.fill", pet.behavior.goodWithCats)
+                    compat(String(localized: "Kids"), "figure.and.child.holdinghands", pet.behavior.goodWithKids)
+                    compat(String(localized: "Dogs"), "dog.fill", pet.behavior.goodWithDogs)
+                    compat(String(localized: "Cats"), "cat.fill", pet.behavior.goodWithCats)
                 }
             }
         }
@@ -402,7 +402,7 @@ struct PetDetailView: View {
     private func contactsCard(_ pet: Pet) -> some View {
         let contacts = store.contacts(for: pet)
         if contacts.isEmpty {
-            EmptySectionButton(title: "Add emergency contacts", symbol: "phone.fill", color: EditorSection.contacts.color) { editing = .contacts }
+            EmptySectionButton(title: String(localized: "Add emergency contacts"), symbol: "phone.fill", color: EditorSection.contacts.color) { editing = .contacts }
         } else {
             DetailCard(section: .contacts, onEdit: { editing = .contacts }) {
                 ForEach(contacts) { contact in
@@ -415,7 +415,7 @@ struct PetDetailView: View {
     @ViewBuilder
     private func instructionsCard(_ pet: Pet) -> some View {
         if pet.instructions.isEmpty {
-            EmptySectionButton(title: "Add special instructions", symbol: "note.text", color: EditorSection.instructions.color) { editing = .instructions }
+            EmptySectionButton(title: String(localized: "Add special instructions"), symbol: "note.text", color: EditorSection.instructions.color) { editing = .instructions }
         } else {
             DetailCard(section: .instructions, onEdit: { editing = .instructions }) {
                 Text(pet.instructions)
@@ -429,7 +429,7 @@ struct PetDetailView: View {
     @ViewBuilder
     private func galleryCard(_ pet: Pet) -> some View {
         if pet.gallery.isEmpty {
-            EmptySectionButton(title: "Add photos (food, toys, harness…)", symbol: "photo.on.rectangle.angled", color: EditorSection.gallery.color) { editing = .gallery }
+            EmptySectionButton(title: String(localized: "Add photos (food, toys, harness…)"), symbol: "photo.on.rectangle.angled", color: EditorSection.gallery.color) { editing = .gallery }
         } else {
             DetailCard(section: .gallery, onEdit: { editing = .gallery }) {
                 ScrollView(.horizontal, showsIndicators: false) {

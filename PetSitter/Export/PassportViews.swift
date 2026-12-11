@@ -155,16 +155,16 @@ struct PassportHeroBlock: View {
 
                 Grid(alignment: .leading, horizontalSpacing: 8, verticalSpacing: 8) {
                     GridRow {
-                        fact("Species", pet.species.label)
-                        fact("Sex", pet.sex == .unknown ? "—" : pet.sex.label)
+                        fact(String(localized: "Species"), pet.species.label)
+                        fact(String(localized: "Sex"), pet.sex == .unknown ? "—" : pet.sex.label)
                     }
                     GridRow {
-                        fact("Weight", pet.weightText ?? "—")
-                        fact("Born", pet.birthday?.formatted(date: .abbreviated, time: .omitted) ?? "—")
+                        fact(String(localized: "Weight"), pet.weightText ?? "—")
+                        fact(String(localized: "Born"), pet.birthday?.formatted(date: .abbreviated, time: .omitted) ?? "—")
                     }
                     if options.includeIdentification, !pet.microchip.isEmpty {
                         GridRow {
-                            fact("Microchip", pet.microchip).gridCellColumns(2)
+                            fact(String(localized: "Microchip"), pet.microchip).gridCellColumns(2)
                         }
                     }
                 }
@@ -224,9 +224,9 @@ struct PassportScheduleBlock: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             if showHeader {
-                PassportSectionHeader(title: "Daily schedule", symbol: "clock.fill", color: EditorSection.routine.color)
+                PassportSectionHeader(title: String(localized: "Daily schedule"), symbol: "clock.fill", color: EditorSection.routine.color)
             } else {
-                PassportSectionHeader(title: "Daily schedule (continued)", symbol: "clock.fill", color: EditorSection.routine.color)
+                PassportSectionHeader(title: String(localized: "Daily schedule (continued)"), symbol: "clock.fill", color: EditorSection.routine.color)
             }
             VStack(spacing: 2) {
                 ForEach(Array(entries.enumerated()), id: \.element.id) { offset, entry in
@@ -271,18 +271,18 @@ struct PassportFeedingBlock: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            PassportSectionHeader(title: "Feeding", symbol: "fork.knife", color: EditorSection.feeding.color)
+            PassportSectionHeader(title: String(localized: "Feeding"), symbol: "fork.knife", color: EditorSection.feeding.color)
             HStack(alignment: .top, spacing: 16) {
                 VStack(alignment: .leading, spacing: 9) {
-                    PassportField(label: "Food", value: feeding.foodBrand)
-                    PassportField(label: "Portions", value: feeding.portionNotes)
+                    PassportField(label: String(localized: "Food"), value: feeding.foodBrand)
+                    PassportField(label: String(localized: "Portions"), value: feeding.portionNotes)
                     if !feeding.meals.isEmpty {
-                        PassportField(label: "Meals", value: feeding.meals.sorted { $0.time < $1.time }
-                            .map { "\($0.label) at \($0.time.formatted)\($0.amount.isEmpty ? "" : " — \($0.amount)")" }
+                        PassportField(label: String(localized: "Meals"), value: feeding.meals.sorted { $0.time < $1.time }
+                            .map { meal in [String(localized: "\(meal.label) at \(meal.time.formatted)"), meal.amount].filter { !$0.isEmpty }.joined(separator: " — ") }
                             .joined(separator: "\n"))
                     }
-                    PassportField(label: "Treats", value: feeding.treats)
-                    PassportField(label: "Never feed", value: feeding.forbiddenFoods, valueColor: PS.danger)
+                    PassportField(label: String(localized: "Treats"), value: feeding.treats)
+                    PassportField(label: String(localized: "Never feed"), value: feeding.forbiddenFoods, valueColor: PS.danger)
                 }
                 if includePhotos, let image = PhotoStore.image(named: feeding.foodPhotoFileName) {
                     Image(uiImage: image).resizable().scaledToFill()
@@ -303,7 +303,7 @@ struct PassportMedicationBlock: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             if showHeader {
-                PassportSectionHeader(title: "Medication", symbol: "pills.fill", color: EditorSection.medication.color)
+                PassportSectionHeader(title: String(localized: "Medication"), symbol: "pills.fill", color: EditorSection.medication.color)
             }
             HStack(alignment: .top, spacing: 14) {
                 if includePhotos, let image = PhotoStore.image(named: medication.photoFileName) {
@@ -313,7 +313,7 @@ struct PassportMedicationBlock: View {
                 }
                 VStack(alignment: .leading, spacing: 5) {
                     HStack(alignment: .firstTextBaseline) {
-                        Text(medication.name.isEmpty ? "Medication" : medication.name)
+                        Text(medication.name.isEmpty ? String(localized: "Medication") : medication.name)
                             .font(.rounded(size: 14, weight: .heavy)).foregroundStyle(PS.ink)
                         if !medication.dosage.isEmpty {
                             Text(medication.dosage).font(.rounded(size: 11.5, weight: .semibold)).foregroundStyle(PS.secondary)
@@ -354,16 +354,16 @@ struct PassportHealthBlock: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            PassportSectionHeader(title: "Health", symbol: "heart.text.clipboard.fill", color: EditorSection.health.color)
+            PassportSectionHeader(title: String(localized: "Health"), symbol: "heart.text.clipboard.fill", color: EditorSection.health.color)
             Grid(alignment: .topLeading, horizontalSpacing: 16, verticalSpacing: 9) {
                 GridRow {
-                    PassportField(label: "Allergies", value: health.allergies.isEmpty ? "None known" : health.allergies)
-                    PassportField(label: "Medical conditions", value: health.conditions.isEmpty ? "None" : health.conditions)
+                    PassportField(label: String(localized: "Allergies"), value: health.allergies.isEmpty ? String(localized: "None known") : health.allergies)
+                    PassportField(label: String(localized: "Medical conditions"), value: health.conditions.isEmpty ? String(localized: "None") : health.conditions)
                 }
                 if !health.restrictions.isEmpty || !health.specialCare.isEmpty {
                     GridRow {
-                        PassportField(label: "Restrictions", value: health.restrictions)
-                        PassportField(label: "Special care", value: health.specialCare)
+                        PassportField(label: String(localized: "Restrictions"), value: health.restrictions)
+                        PassportField(label: String(localized: "Special care"), value: health.specialCare)
                     }
                 }
             }
@@ -377,21 +377,21 @@ struct PassportBehaviorBlock: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            PassportSectionHeader(title: "Personality & behavior", symbol: "face.smiling.inverse", color: EditorSection.behavior.color)
+            PassportSectionHeader(title: String(localized: "Personality & behavior"), symbol: "face.smiling.inverse", color: EditorSection.behavior.color)
             Grid(alignment: .topLeading, horizontalSpacing: 16, verticalSpacing: 9) {
                 GridRow {
-                    PassportField(label: "Personality", value: behavior.personality)
-                    PassportField(label: "Fears", value: behavior.fears)
+                    PassportField(label: String(localized: "Personality"), value: behavior.personality)
+                    PassportField(label: String(localized: "Fears"), value: behavior.fears)
                 }
                 GridRow {
-                    PassportField(label: "Favorite things", value: behavior.favoriteThings)
-                    PassportField(label: "Commands", value: behavior.commands)
+                    PassportField(label: String(localized: "Favorite things"), value: behavior.favoriteThings)
+                    PassportField(label: String(localized: "Commands"), value: behavior.commands)
                 }
             }
             HStack(spacing: 8) {
-                compat("Children", behavior.goodWithKids)
-                compat("Dogs", behavior.goodWithDogs)
-                compat("Cats", behavior.goodWithCats)
+                compat(String(localized: "Children"), behavior.goodWithKids)
+                compat(String(localized: "Dogs"), behavior.goodWithDogs)
+                compat(String(localized: "Cats"), behavior.goodWithCats)
             }
         }
         .frame(width: PS.contentWidth, alignment: .leading)
@@ -420,7 +420,7 @@ struct PassportContactsBlock: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            PassportSectionHeader(title: "Emergency contacts", symbol: "phone.fill", color: EditorSection.contacts.color)
+            PassportSectionHeader(title: String(localized: "Emergency contacts"), symbol: "phone.fill", color: EditorSection.contacts.color)
             Grid(alignment: .topLeading, horizontalSpacing: 10, verticalSpacing: 10) {
                 ForEach(Array(stride(from: 0, to: contacts.count, by: 2)), id: \.self) { index in
                     GridRow {
@@ -497,7 +497,7 @@ struct PassportGalleryBlock: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             if showHeader {
-                PassportSectionHeader(title: "Photos", symbol: "photo.on.rectangle.angled", color: EditorSection.gallery.color)
+                PassportSectionHeader(title: String(localized: "Photos"), symbol: "photo.on.rectangle.angled", color: EditorSection.gallery.color)
             }
             HStack(alignment: .top, spacing: 12) {
                 ForEach(photos) { photo in
@@ -546,7 +546,7 @@ struct SessionCoverPage: View {
                         Text("PETSITTER · CARE PACKAGE").font(.rounded(size: 10, weight: .heavy)).tracking(2)
                     }
                     Text(session.displayTitle).font(.rounded(size: 36, weight: .heavy))
-                    Text(session.dateRangeText + (session.nights > 0 ? " · \(session.nights) night\(session.nights == 1 ? "" : "s")" : ""))
+                    Text(session.dateRangeText + (session.nights > 0 ? " · " + String(localized: "\(session.nights) nights") : ""))
                         .font(.rounded(size: 15, weight: .semibold))
                     if !session.sitterName.isEmpty {
                         Text("Prepared for \(session.sitterName)").font(.rounded(size: 13, weight: .medium)).opacity(0.9)
@@ -564,7 +564,7 @@ struct SessionCoverPage: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             VStack(alignment: .leading, spacing: 10) {
-                PassportSectionHeader(title: "Who you're looking after", symbol: "pawprint.fill", color: Palette.ember)
+                PassportSectionHeader(title: String(localized: "Who you're looking after"), symbol: "pawprint.fill", color: Palette.ember)
                 ForEach(pets) { pet in
                     HStack(spacing: 12) {
                         PetArtwork(fileName: options.includePhotos ? pet.photoFileName : nil, theme: pet.theme, species: pet.species, glyphScale: 0.5)
@@ -576,12 +576,12 @@ struct SessionCoverPage: View {
                         }
                         Spacer()
                         if !pet.medications.isEmpty {
-                            tag("\(pet.medications.count) medication\(pet.medications.count == 1 ? "" : "s")", EditorSection.medication.color)
+                            tag(String(localized: "\(pet.medications.count) medications"), EditorSection.medication.color)
                         }
                         if !pet.health.allergies.isEmpty {
-                            tag("Allergy", PS.danger)
+                            tag(String(localized: "Allergy"), PS.danger)
                         }
-                        tag("\(pet.timeline.count) daily tasks", EditorSection.routine.color)
+                        tag(String(localized: "\(pet.timeline.count) daily tasks"), EditorSection.routine.color)
                     }
                     .padding(10)
                     .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(PS.sunken))
@@ -589,7 +589,7 @@ struct SessionCoverPage: View {
             }
 
             if !session.notes.isEmpty {
-                PassportTextBlock(title: "Notes for this stay", symbol: "star.fill", color: Color(hex: 0xF5A524), text: session.notes, highlighted: true)
+                PassportTextBlock(title: String(localized: "Notes for this stay"), symbol: "star.fill", color: Color(hex: 0xF5A524), text: session.notes, highlighted: true)
             }
 
             if let owner, !owner.name.isEmpty || !owner.phone.isEmpty {

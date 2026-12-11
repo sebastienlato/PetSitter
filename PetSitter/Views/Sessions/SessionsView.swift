@@ -12,9 +12,9 @@ struct SessionsView: View {
                     if store.sessions.isEmpty {
                         emptyState
                     } else {
-                        group("Happening now", store.sessions.filter { $0.status == .active })
-                        group("Upcoming", store.sessions.filter { $0.status == .upcoming }.sorted { $0.start < $1.start })
-                        group("Past", store.sessions.filter { $0.status == .past })
+                        group(String(localized: "Happening now"), store.sessions.filter { $0.status == .active })
+                        group(String(localized: "Upcoming"), store.sessions.filter { $0.status == .upcoming }.sorted { $0.start < $1.start })
+                        group(String(localized: "Past"), store.sessions.filter { $0.status == .past })
                     }
                 }
                 .padding(.horizontal, 20)
@@ -117,7 +117,7 @@ struct SessionsView: View {
     private func newSession() {
         var session = SittingSession()
         session.petIDs = store.pets.map(\.id)
-        session.title = "Weekend getaway"
+        session.title = String(localized: "Weekend getaway")
         editing = session
     }
 }
@@ -149,7 +149,7 @@ struct SessionCard: View {
                     VStack(spacing: 0) {
                         Text("\(session.nights)")
                             .font(.rounded(size: 30, weight: .heavy))
-                        Text(session.nights == 1 ? "night" : "nights")
+                        Text(session.nights == 1 ? String(localized: "night") : String(localized: "nights"))
                             .font(.rounded(.caption, weight: .semibold))
                     }
                     .foregroundStyle(Palette.ember)
@@ -183,9 +183,9 @@ struct SessionCard: View {
     @ViewBuilder
     private var statusPill: some View {
         switch session.status {
-        case .active: Pill(text: "Happening now", symbol: "dot.radiowaves.left.and.right", tint: Palette.success, style: .solid)
-        case .upcoming: Pill(text: "Upcoming", symbol: "clock.fill", tint: Palette.sky)
-        case .past: Pill(text: "Completed", symbol: "checkmark", tint: Palette.inkSecondary)
+        case .active: Pill(text: String(localized: "Happening now"), symbol: "dot.radiowaves.left.and.right", tint: Palette.success, style: .solid)
+        case .upcoming: Pill(text: String(localized: "Upcoming"), symbol: "clock.fill", tint: Palette.sky)
+        case .past: Pill(text: String(localized: "Completed"), symbol: "checkmark", tint: Palette.inkSecondary)
         }
     }
 }
@@ -258,7 +258,7 @@ struct SessionEditorSheet: View {
             }
             .scrollContentBackground(.hidden)
             .background(Palette.canvas)
-            .navigationTitle(store.sessions.contains { $0.id == draft.id } ? "Edit Session" : "New Session")
+            .navigationTitle(store.sessions.contains { $0.id == draft.id } ? String(localized: "Edit Session") : String(localized: "New Session"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -285,15 +285,15 @@ struct ShareOptionsSection: View {
 
     var body: some View {
         Section {
-            Toggle(isOn: $options.includePhotos) { FormIconLabel(title: "Photos", symbol: "photo.fill", color: EditorSection.gallery.color) }
-            Toggle(isOn: $options.includeIdentification) { FormIconLabel(title: "Microchip & ID", symbol: "wave.3.right", color: Palette.success) }
-            Toggle(isOn: $options.includeSchedule) { FormIconLabel(title: "Daily schedule", symbol: "clock.fill", color: EditorSection.routine.color) }
-            Toggle(isOn: $options.includeFeeding) { FormIconLabel(title: "Feeding", symbol: "fork.knife", color: EditorSection.feeding.color) }
-            Toggle(isOn: $options.includeMedication) { FormIconLabel(title: "Medication", symbol: "pills.fill", color: EditorSection.medication.color) }
-            Toggle(isOn: $options.includeHealth) { FormIconLabel(title: "Health", symbol: "heart.text.clipboard.fill", color: EditorSection.health.color) }
-            Toggle(isOn: $options.includeBehavior) { FormIconLabel(title: "Behavior", symbol: "face.smiling.inverse", color: EditorSection.behavior.color) }
-            Toggle(isOn: $options.includeContacts) { FormIconLabel(title: "Contacts", symbol: "phone.fill", color: EditorSection.contacts.color) }
-            Toggle(isOn: $options.includeInstructions) { FormIconLabel(title: "Special instructions", symbol: "note.text", color: EditorSection.instructions.color) }
+            Toggle(isOn: $options.includePhotos) { FormIconLabel(title: String(localized: "Photos"), symbol: "photo.fill", color: EditorSection.gallery.color) }
+            Toggle(isOn: $options.includeIdentification) { FormIconLabel(title: String(localized: "Microchip & ID"), symbol: "wave.3.right", color: Palette.success) }
+            Toggle(isOn: $options.includeSchedule) { FormIconLabel(title: String(localized: "Daily schedule"), symbol: "clock.fill", color: EditorSection.routine.color) }
+            Toggle(isOn: $options.includeFeeding) { FormIconLabel(title: String(localized: "Feeding"), symbol: "fork.knife", color: EditorSection.feeding.color) }
+            Toggle(isOn: $options.includeMedication) { FormIconLabel(title: String(localized: "Medication"), symbol: "pills.fill", color: EditorSection.medication.color) }
+            Toggle(isOn: $options.includeHealth) { FormIconLabel(title: String(localized: "Health"), symbol: "heart.text.clipboard.fill", color: EditorSection.health.color) }
+            Toggle(isOn: $options.includeBehavior) { FormIconLabel(title: String(localized: "Behavior"), symbol: "face.smiling.inverse", color: EditorSection.behavior.color) }
+            Toggle(isOn: $options.includeContacts) { FormIconLabel(title: String(localized: "Contacts"), symbol: "phone.fill", color: EditorSection.contacts.color) }
+            Toggle(isOn: $options.includeInstructions) { FormIconLabel(title: String(localized: "Special instructions"), symbol: "note.text", color: EditorSection.instructions.color) }
         } header: {
             Text("What to share")
         }

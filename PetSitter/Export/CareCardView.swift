@@ -21,7 +21,7 @@ struct CareCardView: View {
                             .foregroundStyle(Palette.ember)
                         VStack(alignment: .leading, spacing: 1) {
                             Text(session.displayTitle).font(.rounded(size: 13, weight: .heavy)).foregroundStyle(PS.ink)
-                            Text(session.dateRangeText + (session.sitterName.isEmpty ? "" : " · for \(session.sitterName)"))
+                            Text(session.dateRangeText + (session.sitterName.isEmpty ? "" : " · " + String(localized: "for \(session.sitterName)")))
                                 .font(.rounded(size: 11, weight: .medium)).foregroundStyle(PS.secondary)
                         }
                     }
@@ -38,7 +38,7 @@ struct CareCardView: View {
                 let alerts = filteredAlerts
                 if !alerts.isEmpty {
                     VStack(alignment: .leading, spacing: 6) {
-                        label("MUST KNOW", PS.danger)
+                        label(String(localized: "MUST KNOW"), PS.danger)
                         ForEach(alerts, id: \.self) { alert in
                             HStack(alignment: .firstTextBaseline, spacing: 6) {
                                 Image(systemName: "exclamationmark.circle.fill").font(.system(size: 10, weight: .bold)).foregroundStyle(PS.danger)
@@ -55,7 +55,7 @@ struct CareCardView: View {
                 let schedule = filteredTimeline
                 if options.includeSchedule, !schedule.isEmpty {
                     VStack(alignment: .leading, spacing: 7) {
-                        label("DAILY SCHEDULE", EditorSection.routine.color)
+                        label(String(localized: "DAILY SCHEDULE"), EditorSection.routine.color)
                         ForEach(schedule.prefix(12)) { entry in
                             HStack(spacing: 9) {
                                 Text(entry.time.formatted)
@@ -98,7 +98,7 @@ struct CareCardView: View {
 
                 if options.includeContacts, !keyContacts.isEmpty {
                     VStack(alignment: .leading, spacing: 7) {
-                        label("IN CASE OF EMERGENCY", EditorSection.contacts.color)
+                        label(String(localized: "IN CASE OF EMERGENCY"), EditorSection.contacts.color)
                         ForEach(keyContacts) { contact in
                             HStack(spacing: 9) {
                                 Image(systemName: contact.role.symbol)
@@ -165,13 +165,13 @@ struct CareCardView: View {
 
     private var filteredAlerts: [String] {
         var out: [String] = []
-        if options.includeHealth, !pet.health.allergies.isEmpty { out.append("Allergies: \(pet.health.allergies)") }
-        if options.includeFeeding, !pet.feeding.forbiddenFoods.isEmpty { out.append("Never feed: \(pet.feeding.forbiddenFoods)") }
+        if options.includeHealth, !pet.health.allergies.isEmpty { out.append(String(localized: "Allergies: \(pet.health.allergies)")) }
+        if options.includeFeeding, !pet.feeding.forbiddenFoods.isEmpty { out.append(String(localized: "Never feed: \(pet.feeding.forbiddenFoods)")) }
         if options.includeMedication, !pet.medications.isEmpty {
-            out.append("Medication: " + pet.medications.map { "\($0.name) \($0.dosage)".trimmingCharacters(in: .whitespaces) }.joined(separator: ", "))
+            out.append(String(localized: "Medication:") + " " + pet.medications.map { "\($0.name) \($0.dosage)".trimmingCharacters(in: .whitespaces) }.joined(separator: ", "))
         }
         if options.includeHealth, !pet.health.conditions.isEmpty { out.append(pet.health.conditions) }
-        if options.includeBehavior, !pet.behavior.fears.isEmpty { out.append("Afraid of: \(pet.behavior.fears)") }
+        if options.includeBehavior, !pet.behavior.fears.isEmpty { out.append(String(localized: "Afraid of: \(pet.behavior.fears)")) }
         return out
     }
 

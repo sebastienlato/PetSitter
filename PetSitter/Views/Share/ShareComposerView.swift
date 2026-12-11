@@ -44,7 +44,7 @@ struct ShareComposerView: View {
                 .readableWidth()
             }
             .background(Palette.canvas.ignoresSafeArea())
-            .navigationTitle(session == nil ? "Share Care Info" : "Share Care Package")
+            .navigationTitle(session == nil ? String(localized: "Share Care Info") : String(localized: "Share Care Package"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -81,7 +81,7 @@ struct ShareComposerView: View {
                 .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.white.opacity(0.22)))
             VStack(alignment: .leading, spacing: 3) {
                 Text(session.displayTitle).font(.rounded(.headline, weight: .bold))
-                Text(session.dateRangeText + (session.sitterName.isEmpty ? "" : " · for \(session.sitterName)"))
+                Text(session.dateRangeText + (session.sitterName.isEmpty ? "" : " · " + String(localized: "for \(session.sitterName)")))
                     .font(.rounded(.subheadline, weight: .medium))
                     .opacity(0.9)
             }
@@ -97,7 +97,7 @@ struct ShareComposerView: View {
 
     private var petsPicker: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionTitle(title: "Who's being cared for?", subtitle: "\(selected.count) of \(store.pets.count) selected")
+            SectionTitle(title: String(localized: "Who's being cared for?"), subtitle: String(localized: "\(selected.count) of \(store.pets.count) selected"))
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 16) {
                     ForEach(store.pets) { pet in
@@ -140,7 +140,7 @@ struct ShareComposerView: View {
 
     private var formatPicker: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionTitle(title: "Format")
+            SectionTitle(title: String(localized: "Format"))
             HStack(spacing: 10) {
                 ForEach(ShareFormat.allCases) { item in
                     let isOn = item == format
@@ -159,8 +159,9 @@ struct ShareComposerView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(item.title)
                                     .font(.rounded(.subheadline, weight: .bold))
-                                    .lineLimit(1)
-                                    .minimumScaleFactor(0.75)
+                                    .lineLimit(2)
+                                    .minimumScaleFactor(0.85)
+                                    .fixedSize(horizontal: false, vertical: true)
                                 Text(item.subtitle)
                                     .font(.rounded(.caption2, weight: .medium))
                                     .opacity(0.8)
@@ -169,7 +170,7 @@ struct ShareComposerView: View {
                         }
                         .foregroundStyle(isOn ? .white : Palette.ink)
                         .padding(12)
-                        .frame(maxWidth: .infinity, minHeight: 128, alignment: .topLeading)
+                        .frame(maxWidth: .infinity, minHeight: 128, maxHeight: .infinity, alignment: .topLeading)
                         .background(
                             RoundedRectangle(cornerRadius: 20, style: .continuous)
                                 .fill(isOn ? AnyShapeStyle(Palette.brandGradient) : AnyShapeStyle(Palette.surface))
@@ -180,6 +181,7 @@ struct ShareComposerView: View {
                     .accessibilityAddTraits(isOn ? .isSelected : [])
                 }
             }
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -187,7 +189,7 @@ struct ShareComposerView: View {
 
     private var preview: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionTitle(title: "Preview", subtitle: previewSubtitle)
+            SectionTitle(title: String(localized: "Preview"), subtitle: previewSubtitle)
             Group {
                 if selected.isEmpty {
                     Text("Select at least one pet to share.")
@@ -212,9 +214,9 @@ struct ShareComposerView: View {
 
     private var previewSubtitle: String {
         switch format {
-        case .passport: "\(result.previews.count) page\(result.previews.count == 1 ? "" : "s") · tap to open"
-        case .card: "\(result.previews.count) image\(result.previews.count == 1 ? "" : "s")"
-        case .text: "Works in any messaging app"
+        case .passport: String(localized: "\(result.previews.count) pages · tap to open")
+        case .card: String(localized: "\(result.previews.count) images")
+        case .text: String(localized: "Works in any messaging app")
         }
     }
 
@@ -276,7 +278,7 @@ struct ShareComposerView: View {
                     withAnimation { copied = false }
                 }
             } label: {
-                Label(copied ? "Copied!" : "Copy text", systemImage: copied ? "checkmark" : "doc.on.doc")
+                Label(copied ? String(localized: "Copied!") : String(localized: "Copy text"), systemImage: copied ? "checkmark" : "doc.on.doc")
                     .font(.rounded(.subheadline, weight: .semibold))
                     .contentTransition(.symbolEffect(.replace))
             }
@@ -290,17 +292,17 @@ struct ShareComposerView: View {
 
     private var includes: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionTitle(title: "What to include", subtitle: "Choose what the sitter receives")
+            SectionTitle(title: String(localized: "What to include"), subtitle: String(localized: "Choose what the sitter receives"))
             FlowRow(spacing: 8) {
-                toggleChip("Photos", "photo.fill", EditorSection.gallery.color, $options.includePhotos)
-                toggleChip("Schedule", "clock.fill", EditorSection.routine.color, $options.includeSchedule)
-                toggleChip("Feeding", "fork.knife", EditorSection.feeding.color, $options.includeFeeding)
-                toggleChip("Medication", "pills.fill", EditorSection.medication.color, $options.includeMedication)
-                toggleChip("Health", "heart.fill", EditorSection.health.color, $options.includeHealth)
-                toggleChip("Behavior", "face.smiling.inverse", EditorSection.behavior.color, $options.includeBehavior)
-                toggleChip("Contacts", "phone.fill", EditorSection.contacts.color, $options.includeContacts)
-                toggleChip("Instructions", "note.text", EditorSection.instructions.color, $options.includeInstructions)
-                toggleChip("Microchip", "wave.3.right", Palette.success, $options.includeIdentification)
+                toggleChip(String(localized: "Photos"), "photo.fill", EditorSection.gallery.color, $options.includePhotos)
+                toggleChip(String(localized: "Schedule"), "clock.fill", EditorSection.routine.color, $options.includeSchedule)
+                toggleChip(String(localized: "Feeding"), "fork.knife", EditorSection.feeding.color, $options.includeFeeding)
+                toggleChip(String(localized: "Medication"), "pills.fill", EditorSection.medication.color, $options.includeMedication)
+                toggleChip(String(localized: "Health"), "heart.fill", EditorSection.health.color, $options.includeHealth)
+                toggleChip(String(localized: "Behavior"), "face.smiling.inverse", EditorSection.behavior.color, $options.includeBehavior)
+                toggleChip(String(localized: "Contacts"), "phone.fill", EditorSection.contacts.color, $options.includeContacts)
+                toggleChip(String(localized: "Instructions"), "note.text", EditorSection.instructions.color, $options.includeInstructions)
+                toggleChip(String(localized: "Microchip"), "wave.3.right", Palette.success, $options.includeIdentification)
             }
         }
     }
@@ -323,7 +325,7 @@ struct ShareComposerView: View {
         }
         .buttonStyle(PressableStyle())
         .accessibilityLabel(title)
-        .accessibilityValue(isOn.wrappedValue ? "Included" : "Not included")
+        .accessibilityValue(isOn.wrappedValue ? Text("Included") : Text("Not included"))
     }
 
     // MARK: Share bar
@@ -372,11 +374,11 @@ struct ShareComposerView: View {
 
     private var shareTitle: String {
         let names = selectedPets.map(\.displayName)
-        let who = names.count <= 2 ? names.formatted(.list(type: .and)) : "\(names.count) pets"
+        let who = names.count <= 2 ? names.formatted(.list(type: .and)) : String(localized: "\(names.count) pets")
         switch format {
-        case .passport: return names.count == 1 ? "Send \(who)'s Passport" : "Send Passport for \(who)"
-        case .card: return names.count > 1 ? "Send \(names.count) Care Cards" : "Send Care Card"
-        case .text: return "Send as Text"
+        case .passport: return names.count == 1 ? String(localized: "Send \(who)'s Passport") : String(localized: "Send Passport for \(who)")
+        case .card: return names.count > 1 ? String(localized: "Send \(names.count) Care Cards") : String(localized: "Send Care Card")
+        case .text: return String(localized: "Send as Text")
         }
     }
 }

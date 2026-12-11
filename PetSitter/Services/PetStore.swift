@@ -267,7 +267,7 @@ final class PetStore {
         }
         let backup = BackupFile(pets: pets, sessions: sessions, settings: settings, photos: photos)
         let data = try encoder.encode(backup)
-        let url = StorageLocation.exports.appendingPathComponent("PetSitter Backup \(Self.dayKey()).json")
+        let url = StorageLocation.exports.appendingPathComponent(String(localized: "PetSitter Backup \(Self.dayKey())") + ".json")
         try data.write(to: url, options: .atomic)
         return url
     }
