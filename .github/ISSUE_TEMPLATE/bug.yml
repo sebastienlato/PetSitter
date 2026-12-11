@@ -1,0 +1,33 @@
+name: Bug report
+description: Something in PetSitter isn't working as expected.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Requests here are **public**, so please don't include personal details or screenshots that show them.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Tap …
+        3. See …
+  - type: input
+    id: device
+    attributes:
+      label: Device and iOS version
+      placeholder: e.g. iPhone 16, iOS 26.2
+  - type: input
+    id: version
+    attributes:
+      label: PetSitter version
+      placeholder: e.g. 1.0

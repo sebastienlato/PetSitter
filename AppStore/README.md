@@ -18,12 +18,13 @@
 | Unit tests (9) for data compatibility, schedule and exports | `PetSitterTests/PetSitterTests.swift` |
 | Screenshots for iPhone 6.9" and iPad 13" | `AppStore/Screenshots/` |
 | Listing copy, keywords, review notes, privacy answers | `AppStore/Listing.md` |
-| Privacy policy page | `AppStore/privacy-policy.html` |
+| Privacy policy and support pages, live on GitHub Pages | `AppStore/privacy-policy.html`, `AppStore/support.html` |
+| Support requests through GitHub Issues (no email address needed) | `.github/ISSUE_TEMPLATE/` |
 
 ## What only you can do
 
 1. **Apple Developer Program**: the membership ($99/year) must be active for team `GHPTN49PB4`.
-2. **Host the privacy policy.** Replace both `SUPPORT_EMAIL` in `privacy-policy.html` with your support address, then publish it somewhere free, for example GitHub Pages. App Store Connect requires a Privacy Policy URL and a Support URL; the same page works for both.
+2. **Watch for support requests.** Users reach you through GitHub Issues on this repo; GitHub notifies you by email when one is opened. The App Review contact in App Store Connect still needs an email, but only Apple sees it.
 3. **Create the app record.** In App Store Connect → Apps → "+" → New App: platform iOS, name, primary language English, bundle ID `com.lato.PetSitter`, SKU `PETSITTER-IOS-001`.
 4. **Test on a real iPhone.** The simulator can't test the camera or Face ID. Try "Take Photo", the Face ID lock, and Export backup / Restore from backup.
 5. **Archive and upload.** In Xcode, select the scheme destination "Any iOS Device (arm64)", then Product → Archive. In the Organizer, choose Distribute App → App Store Connect → Upload.

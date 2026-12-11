@@ -1,0 +1,27 @@
+name: Support request
+description: Ask a question or get help using PetSitter.
+title: "[Support] "
+labels: ["support"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for using PetSitter! Requests here are **public**, so please don't include phone numbers, addresses or other personal details.
+  - type: textarea
+    id: question
+    attributes:
+      label: How can we help?
+      description: Describe what you're trying to do or what you're seeing.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and iOS version
+      placeholder: e.g. iPhone 16, iOS 26.2
+  - type: input
+    id: version
+    attributes:
+      label: PetSitter version
+      description: Shown at the bottom of Settings in the app.
+      placeholder: e.g. 1.0

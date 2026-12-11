@@ -86,9 +86,9 @@ Welcome to PetSitter! Create a care passport for each pet and share it with your
 
 | Field | Value |
 |---|---|
-| **Support URL** | *your support page — e.g. the GitHub Pages site hosting `privacy-policy.html`* |
+| **Support URL** | `https://sebastienlato.github.io/PetSitter/AppStore/support.html` |
 | **Marketing URL** | optional |
-| **Privacy Policy URL** | *where you host `privacy-policy.html` (required)* |
+| **Privacy Policy URL** | `https://sebastienlato.github.io/PetSitter/AppStore/privacy-policy.html` |
 | **Copyright** | `2026 Sebastien Lato` |
 | **Version** | 1.0 (build 1) |
 

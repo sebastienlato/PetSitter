@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetSitter — Support</title>
+<style>
+  :root { color-scheme: light dark; --ink: #2A1C13; --muted: #7D6B5D; --bg: #FBF5EE; --card: #FFFFFF; --accent: #FF6A3D; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #F8EFE7; --muted: #B7A698; --bg: #120F0D; --card: #1E1916; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 ui-rounded, -apple-system, "SF Pro Rounded", system-ui, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+  .mark { width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, #FFA24C, #F5455C); display: grid; place-items: center; color: #fff; font-size: 28px; }
+  h1 { font-size: 32px; margin: 0; line-height: 1.15; }
+  h2 { font-size: 20px; margin: 36px 0 8px; }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border-radius: 20px; padding: 22px 24px; box-shadow: 0 6px 20px rgba(0,0,0,.05); }
+  .button { display: inline-block; margin-top: 12px; padding: 12px 22px; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 600; background: linear-gradient(135deg, #FF8A3D, #FF5A5F); }
+  details { background: var(--card); border-radius: 16px; padding: 14px 18px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="mark" aria-hidden="true">🐾</div>
+    <div>
+      <h1>PetSitter Support</h1>
+      <div class="muted">Everything your sitter needs, in one tap.</div>
+    </div>
+  </header>
+
+  <div class="card">
+    <strong>Need help, found a bug or have an idea?</strong>
+    <p class="muted">Open a support request on GitHub. You'll need a free GitHub account, and you'll get a reply there.
+      Please don't include personal details such as phone numbers or addresses: requests are public.</p>
+    <a class="button" href="https://github.com/sebastienlato/PetSitter/issues/new/choose">Open a support request</a>
+  </div>
+
+  <h2>Frequently asked questions</h2>
+
+  <details>
+    <summary>Does my sitter need the app?</summary>
+    <p>No. They receive a PDF, an image or plain text, which opens on any phone or computer.</p>
+  </details>
+
+  <details>
+    <summary>Where is my data stored?</summary>
+    <p>Only on your iPhone or iPad. PetSitter has no account and no servers. See the <a href="privacy-policy.html">privacy policy</a>.</p>
+  </details>
+
+  <details>
+    <summary>How do I move my pets to a new iPhone?</summary>
+    <p>On the old device, go to Settings → Export backup and save the file (for example to Files or AirDrop it). On the new device, open PetSitter and choose Settings → Restore from backup.</p>
+  </details>
+
+  <details>
+    <summary>I changed a medication time. Does my sitter see it?</summary>
+    <p>Shared documents are snapshots. Share the passport again after any change; each document shows when it was generated.</p>
+  </details>
+
+  <details>
+    <summary>How do I delete my data?</summary>
+    <p>Delete a pet from its profile menu, use Settings → Erase all data, or delete the app.</p>
+  </details>
+
+  <p class="muted" style="margin-top:36px"><a href="privacy-policy.html">Privacy policy</a></p>
+</main>
+</body>
+</html>
